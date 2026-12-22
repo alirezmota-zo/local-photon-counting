@@ -1,0 +1,21 @@
+Absolute interpolation determinant: 9/16
+All 21 nonempty one- and two-site covariances admit signs.
+Three settings per site, exact matching tests: 153
+Including identity, exact matching tests: 264
+Three-site covariance determinants: 20 16
+Squared joint vacuum probabilities: 4/27 4/25
+Absolute entropy gaps (nats): 0.273086446966603 0.11157177565710488
+Folded-cube separator counts checked through n=59.
+Conditional block formulas checked on 100 rational examples.
+Two pure one-mode covariances agree on diagonal probes and differ on the tilted probe.
+Nonempty ring subsets checked for the simultaneous signs: 8558
+Ring example at L=2, scaled normalized gap h^3 |delta S|/N (floating point)
+h=  4   0.29990053
+h=  8   0.27039897
+h= 16   0.26469684
+h= 32   0.26338095
+h= 64   0.26305736
+h=128   0.26297678
+h=256   0.26295665
+Banchi and Andersen squared joint vacuum probabilities, unsqueezed: 500/3149 500/3149
+Banchi and Andersen squared joint vacuum probabilities, D1 on both sites: 16000/130693 16000/130777

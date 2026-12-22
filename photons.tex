@@ -1,0 +1,500 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,75,118}
+\usepackage[colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={What local photon counts reveal about Gaussian entanglement},
+pdfauthor={Ali Reza Motavalli},pdfkeywords={Gaussian states, photon counting, marginal spectra, Chebyshev approximation}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{I}
+\newcommand{\Soo}{S_{\rm vN}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\artanh}{artanh}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\title{\vspace{-2.2em}What local photon counts reveal\\about Gaussian entanglement}
+\author{Ali Reza Motavalli\thanks{Independent researcher.}}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+
+\newcommand{\vn}{S_{\mathrm{vN}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\begin{abstract}
+What can photon counting reveal if only $k$ oscillators are observed on each fresh copy? For centered Gaussian states, three choices of a squeezed vacuum test per oscillator determine exactly the information available from all joint photon counts after separate centered Gaussian channels. Two fixed pure vacuum probes already fail on one pure mode. The ambiguity on each observed set consists of independent phase rotations by $\pi$. Different sets may require inconsistent rotations.
+
+At every positive occupation bound there are connected pure states for which these inconsistencies hide an extensive entropy difference, even as $k$ tends to infinity. We prove lower bounds on estimation error under adaptive sampling and noise. Conversely, a constant gap per site forces the system size to grow at least exponentially in $k$. This rules out polynomial cutoffs for this measurement model and for all cuts of bipartite shears with matching small spectra. Under a collective spectral ceiling we bound the entropy gap by the discrepancy of the mode counting functions times $O(k^{-2})$. For these classes this gives exponent $3$ up to logarithms when the system size is polynomial in $k$. On a family of signed folded cubes we obtain a sharp $k^{-5/2}$ rate. The unrestricted marginal-spectrum problem remains open.
+\end{abstract}
+\noindent\textbf{Keywords}\quad Gaussian states, photon counting, principal minors, entropy.\\
+\textbf{MSC 2020}\quad 81P40, 81P45, 62B10, 15A15, 41A10.
+
+\section{Three tests per oscillator}
+Take $N$ oscillators with $[x_i,p_j]=\mathrm i\delta_{ij}$. We write $\Gamma$ for twice the symmetrized covariance of a centered Gaussian state, with vacuum covariance $I$. A subscript $S$ selects both quadratures at each site in $S$. Logarithms are natural.
+
+On a fresh copy choose at most $k$ named sites. At each site one may apply a separate centered Gaussian channel, then count photons. This allows rotations, squeezing, attenuation and local Gaussian noise. It excludes displacements, mixing distinct sites, correlated quantum noise and reusing a copy for more queries. A joint vacuum test asks whether every selected detector reports zero. After a suitable local Gaussian unitary this tests overlap with a product of pure Gaussian states. We use three single-site covariances
+\begin{equation}\label{eq:four}
+ D_1=\begin{pmatrix}2&0\\0&1/2\end{pmatrix},\qquad
+ D_2=\begin{pmatrix}1/2&0\\0&2\end{pmatrix},\qquad
+ D_3=\frac14\begin{pmatrix}5&3\\3&5\end{pmatrix}.
+\end{equation}
+For $D=\bigoplus_{i\in S}D_{j_i}$ the probability is
+\begin{equation}\label{eq:prob}
+                  p_\Gamma(S,D)=\frac{2^{|S|}}{\sqrt{\det(\Gamma_S+D)}}.
+\end{equation}
+Indeed integrating the product of the two Gaussian Wigner densities gives \eqref{eq:prob} in the vacuum-$I$ convention \cite{review,fidelity}. The three probes use the same squeezing strength.
+
+\begin{theorem}[What the counters determine]\label{t:four}
+For two centered Gaussian states, pure or mixed, the following are equivalent.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item All probabilities \eqref{eq:prob} agree for $|S|\le k$ and every assignment from \eqref{eq:four}.
+\item For every such $S$ there are signs $d_i(S)$ with
+\[
+ \Gamma'_S=P_S\Gamma_S P_S,\qquad
+ P_S=\bigoplus_{i\in S} d_i(S)I_2 .
+\]
+\item All joint photon-number distributions agree for these sets after arbitrary separate centered Gaussian channels.
+\end{enumerate}
+For $k\ge1$, three is the smallest number of fixed centered pure vacuum probes per site for which assertion (1) suffices for all such states.
+\end{theorem}
+
+There are $3^{|S|}$ assignments on a fixed set. The assertion concerns exact probabilities. It gives no guarantee of efficient or well-conditioned inversion from finite samples. Throughout, locality refers to subset size. There is no restriction to adjacent sites.
+
+\paragraph{Two consequences.}
+Suppose both states are pure and every site has mean occupation at most $E>0$. Fix a half $A$ of the sites. For either von Neumann or R\'enyi-2 entropy the ambiguity left by these data is bounded by
+\begin{equation}\label{eq:quick}
+ \frac{|\Delta S(A)|}{N}\le g(E)\big(1-N^{-1/r}\big)
+ \le g(E)\frac{\log N}{r},\qquad r=\lfloor(k-1)/2\rfloor\ge1,
+\end{equation}
+where $g(E)=(1+E)\log(1+E)-E\log E$. Yet along a sequence with $k$ of order $\sqrt{\log\log N}$, any number of adaptive measurements can leave error proportional to $N$. Theorems~\ref{t:risk} and~\ref{t:size} establish these two statements. The gap in the permitted growth of $k$ is substantial.
+
+\paragraph{Spectra and probabilities.}
+Agreement in Theorem~\ref{t:four} implies equality of all small reduced spectra. The reverse implication fails even for one mode, since pure squeezed vacua have identical spectra and different vacuum overlaps. The Gaussian marginal problem asks which local and global symplectic spectra are compatible \cite{marginal}. Gaussian local unitary equivalence allows more transformations than the signs in our theorem \cite{local}.
+\paragraph{Which measurement data are being compared?}
+Squeeze tomography and its parity obstruction are classical \cite{squeeze,parity}. Vacuum probabilities have been used to infer squeezing, purity and entanglement \cite{cerf}. Local squeezing with on/off detection has also been used for two-mode Bell tests \cite{bell}. Total photon counts pool the modes \cite{total}. Other reconstruction protocols use displacements and beam splitters \cite{kumar}, or three global configurations with a coherent displacement and phase scans \cite{laser}. In Theorem~\ref{t:four} the calibrated settings are chosen separately at each site, with no displacement or mixing.
+
+Intensity moments give access to Gaussian invariants and entanglement witnesses \cite{sudak,he}. Heinzel and Sondenheimer study reconstruction from higher correlations, including ambiguities in exceptional cases \cite{heinzel}. Banchi and Andersen exhibit two Gaussian states with the same joint counts in one fixed basis, even outside the same local orthogonal orbit \cite[Appendix C]{ba}. We give a direct comparison below. Theorem~\ref{t:four} identifies the exact ambiguity after local squeezing for every centered Gaussian covariance, including singular cross blocks. The proof uses the smaller subsets as well as the full set being compared.
+
+\paragraph{Relation to the earlier construction.}
+The large matrices, their site energy bounds and their entropy separation come from \cite{previous}. Here we use their local signs to identify an entire class of experiments with identical output laws, and prove a converse bound on system size. Earlier work on bosonic data hiding studies different measurement restrictions, including Gaussian operations with classical communication \cite{hiding,wang}. Our restriction is the number of sites on each fresh copy together with the specified optical operations. Photon counting is allowed, while homodyne detection is outside this model.
+
+\section{Recovering the missing signs}
+We recall the real symmetric case of the diagonal similarity theorem of Engel and Schneider \cite[Theorem 3.5]{engel}. See also \cite{cycles,minors} for the role of shorter cycles and partial minor data. The proof here follows the elimination used in our Lean development.
+
+\begin{lemma}[Scalar principal minors]\label{l:minor}
+Two real symmetric matrices have identical corresponding principal minors if and only if they differ by diagonal sign conjugation.
+\end{lemma}
+\begin{proof}
+Eliminate one index $i$ from $M$, leaving the block $A$ and column $u$. For any set $T$ of remaining indices,
+\[
+ \det(A-tuu^\top)_T
+ =t\det M_{T\cup\{i\}}+(1-tM_{ii})\det A_T.
+\]
+Expand along the first row after setting its diagonal to one and its off-diagonal entries to $tu_T^\top$. Hence two matrices with matching minors give matching minors after the update for every real $t$. Apply induction on size, starting with the empty matrix. One sign matrix works for two different values of $t$ by finiteness. Comparing coefficients gives the same conjugation for the remaining blocks and the two outer products. Vectors with equal outer products differ by a sign, including the zero case. This restores $i$. The converse follows by taking determinants.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:four}]
+We first recover one extra setting $D_0=I$ at each site. Induct on $|S|$, starting with the empty set. Assume all four settings are available on every proper subset. Fix the settings at all but one site $i$. If $U$ is the determinant on $S\setminus\{i\}$ with those other probes, Schur elimination gives
+\[
+ \det(\Gamma_S+D)=U\det(C+D_i),\qquad C=\begin{pmatrix}a&b\\ b&c\end{pmatrix}>0 .
+\]
+Here $C$ is the Schur complement before adding $D_i$, and $U>0$ is the same for both candidates by induction. Write $u_j=\det(C+D_j)$. Then
+\[
+ u_1-u_2=\tfrac32(c-a),\qquad u_3-\tfrac12(u_1+u_2)=-\tfrac32 b.
+\]
+The two possible blocks therefore differ by a scalar multiple of the identity. Along this line $\det(C+D_1)$ is strictly increasing on positive blocks, so the scalar vanishes. This recovers $u_0$. Allow the fourth setting one site at a time, proceeding through all sites of $S$. The induction on smaller sets supplies $U$ even when some other sites already use $D_0$.
+
+Now fix all probes except the one at $i$. Adding the symmetric block with entries $(a,b,b,c)$ changes the determinant to an expression of the form
+\[
+             R+P a+Q b+T c+U(ac-b^2).
+\]
+This follows by expanding in the two affected rows. The last factor is one for pure probes. The four rows $(1,a,b,c)$ from $D_0,D_1,D_2,D_3$ have determinant of absolute value $9/16$. Thus equality on the four settings extends to every pure probe at $i$. Repeating this for each site gives all product probes, independently on each $S$.
+
+Choose $z_i\in\R$ and $t>0$ and use
+\[
+ D_i(t)=\begin{pmatrix}t+z_i^2/t&-z_i/t\\-z_i/t&1/t\end{pmatrix}.
+\]
+The shear $(x_i,p_i)\mapsto(x_i+z_i p_i,p_i)$ sends this probe to $\diag(t,1/t)$. After simultaneous congruence, multiply all momentum rows by $t$. As $t\downarrow0$ the lower blocks tend to $0,I$ in position-first order. Thus
+\begin{equation}\label{eq:project}
+ \lim_{t\downarrow0}t^{|S|}\det\big(\Gamma_S+\bigoplus_{i\in S}D_i(t)\big)
+ =\det Q(z)_S,\qquad Q(z)_{ij}=(1,z_i)\Gamma_{ij}(1,z_j)^\top .
+\end{equation}
+Here $\Gamma_{ij}$ is a two-by-two block. No limiting measurement is required. Interpolation already determines the left side.
+
+Fix $S$. Every subset of $S$ was tested, so Lemma~\ref{l:minor} gives signs relating $Q(z)_S$ and $Q'(z)_S$ for each $z$. In fact one choice works for every $z$. Otherwise, for every sign choice one could choose a nonzero polynomial difference of entries. Their product would be a nonzero polynomial vanishing on all of $\R^{|S|}$. Comparing coefficients now recovers all four entries on each edge. On the diagonal the linear coefficient gives twice the symmetric off-diagonal entry. This proves (1) implies (2).
+
+The covariance action of separate centered channels is $\Gamma\mapsto X\Gamma X^\top+Y$, with $X,Y$ block diagonal by site. The same signs still work. Each negative sign represents the parity unitary $\exp(\mathrm i\pi a_i^\dagger a_i)$, which commutes with every photon-number projector. Centered Gaussian states are determined by their covariance. This proves (3), which includes (1).
+
+\par\filbreak\noindent\textit{Minimality.} Take any two centered pure one-mode probes. A common determinant-one congruence sends the first to $I$ and the second to diagonal form, by whitening and a rotation. In these coordinates the two distinct pure covariances
+\[
+                \begin{pmatrix}\sqrt2&\pm1\\ \pm1&\sqrt2\end{pmatrix}
+\]
+give the same determinant against every diagonal probe. Undoing the congruence preserves both probabilities. A one-site sign leaves a covariance unchanged, so (2) fails. This proves minimality.
+\end{proof}
+
+For completeness the count generating function after any such channel, with output covariance $G$, is
+\begin{equation}\label{eq:gen}
+ \E\prod_{i\in S} z_i^{n_i}
+ =2^{|S|}\det\!\big(I+Z+G(I-Z)\big)^{-1/2},
+ \qquad Z=\bigoplus_{i\in S}z_iI_2 .
+\end{equation}
+For $0\le z_i<1$, normalize $z_i^{a_i^\dagger a_i}$ by $1-z_i$ to obtain a thermal state of covariance $(1+z_i)I_2/(1-z_i)$. The Gaussian overlap formula gives \eqref{eq:gen}. Mixed derivatives at zero divided by the factorials extract joint probabilities \cite{counts}. Sign conjugation preserves this determinant directly.
+
+\paragraph{A fixed-basis ambiguity resolved by squeezing.}
+For the two-mode example of \cite[Appendix C]{ba}, doubling the covariance to use vacuum $I$ gives equal diagonal blocks $\diag(2,12/5)$ and a cross block $\left(\begin{smallmatrix}u&v\\v&u\end{smallmatrix}\right)$, with $(u^2,v^2)=(7,1)/50$ or $(3,5)/50$. The two unprocessed joint count laws coincide. Now use $D_1$ on both sites. With $a=4$ and $b=29/10$ the determinant in \eqref{eq:prob} is
+\[
+ (ab)^2-(a^2+b^2)u^2-2abv^2+(u^2-v^2)^2.
+\]
+Indeed symmetric and antisymmetric combinations of the two sites give two blocks with diagonals $(a\pm u,b\pm u)$ and off-diagonals $\pm v$. The squared vacuum probabilities are $16000/130693$ and $16000/130777$. A single product setting separates this pair. The small difference illustrates why identifiability alone gives no sample bound.
+
+\paragraph{A six-site check.}
+Apply $\exp(\mathrm i x^\top Bx/2)$ to the vacuum with
+\[
+ B_s=\begin{pmatrix}0&M_s\\M_s^\top&0\end{pmatrix},
+ \quad M_s=\begin{pmatrix}1&1&0\\0&1&1\\s&0&1\end{pmatrix},\quad s\in\{1,-1\}.
+\]
+In position-first order this gives
+\begin{equation}\label{eq:shear}
+ \Gamma_B=\begin{pmatrix} I&B\\ B&I+B^2\end{pmatrix},
+ \quad \langle n_i\rangle=(B^2)_{ii}/4,\quad
+ Y_S=I+(B^2)_{SS}-B_{SS}^2 .
+\end{equation}
+The eigenvalues of $Y_S$ are the squared symplectic eigenvalues, by undoing the shear on $S$. Every site has occupation $1/2$. On a pair, either the one-step or the two-step off-diagonal entry vanishes, and the remaining entries agree in magnitude. One relative sign aligns the full two-site covariance. Yet on the first three sites the squared-mode lists are $(5,2,2)$ and $(4,4,1)$. For three simultaneous zero counts the unsqueezed probabilities are
+\[
+             p_+=2/\sqrt{27},\qquad p_-=2/5.
+\]
+The supplement checks all $6\cdot3+15\cdot9=153$ smaller vacuum tests exactly, and all $264$ tests when the identity setting is included.
+
+\section{A lower bound for any number of shots}
+Define $S_2=-\log\tr\rho^2$ and $\vn=-\tr\rho\log\rho$. On a list of squared modes $y_i\ge1$ sum, respectively,
+\[
+ H_2(y)=\tfrac12\log y,\qquad H(y)=g\big((\sqrt y-1)/2\big),\qquad g(0)=0 .
+\]
+Consider a protocol with a finite number of fresh copies. Queries may depend on the entire history, use private randomness and include any common stochastic processing of the readout. The estimator may know the two candidates and the target cut.
+
+\begin{theorem}[Adaptive counting]\label{t:risk}
+For $E>0$ choose any even $b\ge\max(2,1000/E)$. For every $k\ge2$ there are arbitrarily large even $N$ and two connected pure centered Gaussian states with occupation at most $E$ at every site and identical data in Theorem~\ref{t:four}. Their one-site entropies select the same half $A$ by taking the largest $N/2$ values. For either target $\theta=S_2(A)$ or $\vn(A)$, put $d=3N/(40b)$. Every such protocol satisfies
+\[
+ \boxed{\quad \max_{\pm}\E_\pm|\widehat\theta-\theta_\pm|\ge d,\qquad
+ \max_{\pm}\Pr_\pm\{|\widehat\theta-\theta_\pm|\ge d\}\ge\tfrac12 .\quad}
+\]
+For the fixed occupation bound $1321/4$ one may take $d=3N/40$ on a specified half if connectivity and selection by singletons are dropped.
+\end{theorem}
+
+\begin{proof}
+We explain precisely which part of the construction in \cite{previous} is needed. Given $K$, its Sections 3--4 provide symmetric $D$-by-$D$ matrices $M_\pm$ with diagonal one, squared row norms at most $1321$, and
+\begin{equation}\label{eq:base}
+ \sum_{\lambda\in\spec M_+} F(1+\lambda^2)
+ -\sum_{\lambda\in\spec M_-} F(1+\lambda^2)\ \ge\ 3D/10
+ \qquad(F=H,H_2).
+\end{equation}
+On every set of at most $K$ labels a single diagonal sign matrix conjugates both the restrictions of $M_\pm$ and the restrictions of their full squares. This stronger statement is essential. Merely knowing the spectra of $Y_S$ would not give the photon laws.
+
+In brief, the construction splits multiplication by $11^{\dim\ker(g-I)}-11$ into determinant sectors on a finite orthogonal group. A tensor product with the group elements multiplied in order makes almost every retained basis vector have a flat coordinate, bounding each row norm. In the adapted basis $M_\pm=P\pm Q$. Each label has a vector of integer heights $h_i$ with $\|h_i\|_\infty>2K+2$. Entries of $P$ can connect only heights within one, and those of $Q$ only heights within one of each other's negatives. Length-two paths satisfy the same alternatives with tolerance two, determined by the parity of the number of $Q$ edges. On a nonempty set of $s\le K$ labels take a coordinate attaining a height of magnitude greater than $2s+2$. Among the $s+1$ consecutive pairs of integers partitioning $[1,2s+2]$ at least one misses all absolute heights there. Above that gap take the signs of the heights. Neither proximity relation crosses the gap. Recurse on the smaller set below it. This gives exactly the simultaneous signs asserted above. The supplement rechecks the matrix construction through \eqref{eq:base}.
+
+Use these matrices in \eqref{eq:shear} with the two equal off-diagonal blocks $M_\pm$. Give both copies the same signs. The complete restricted covariance matrices agree up to those signs. The first half has squared-mode matrix $I+M_\pm^2$, which proves the fixed-energy assertion about the separation.
+
+For the connected case start with $K=2k$. Replace $M_\pm$ by $C_\pm=M_\pm\otimes\mathbf1\mathbf1^\top/b$ on $b$ copies of each label. On the first half add to the shear a matrix $W$ consisting of matchings of the copies of each label with weight $\sqrt{2000/b}$. The two original supports coincide. Choose one anchor label per support component and join their first copies in a path of weight $1/\sqrt b$. Include this path in $W$. The diagonal of $M_\pm$ connects each label across the two halves, so this gives a connected graph. First-half squared row norms lie between $2000/b$ and $3323/b$, second-half norms are at most $1321/b$. Equation~\eqref{eq:shear} gives both the energy and the strict singleton separation. The cut only sees $C_\pm C_\pm^\top$, retaining \eqref{eq:base} since copying adds vacuum modes.
+
+Collect observed labels and the anchors of their components, at most $2k$ in total. Reverse the signs within each component as necessary to make its anchor positive. Give untouched labels positive signs. Edges of $W$ preserve the signs. For the full square, the two-crossing terms use $M_\pm^2$ since the copying matrix is a projection. In $WC_\pm$ or its transpose the intermediate label is the original one or an anchor. A cross-coupling from an untouched component to an observed label vanishes. Thus the conjugation holds for the full restricted covariances, including the mixed terms. This verifies Theorem~\ref{t:four}(2) after the extension. We have $N=2bD$ and separation at least $2d$. The choices of group dimension and tensor length in \cite{previous}, Section 5, give $k=\Theta(\sqrt{\log\log N})$ along a sequence.
+
+At each history the conditional laws of the next outcome agree under the two hypotheses. Induction gives the same transcript law, hence the same law of the estimate. At every possible estimate the two absolute errors sum to at least $2d$, and at least one is at least $d$. Integrating proves both claims.
+\end{proof}
+
+\begin{corollary}[Perturbed experiments]\label{c:robust}
+Allow each true target to move by at most $\eta N\le d$, with $\eta\ge0$. At each common history and query let each actual conditional law be within total variation $\delta$ of its ideal law. For $T$ shots put $w=(1-2\delta)_+^T$, with $w=1$ at $T=0$. At radius $d-\eta N$ the worst-case error probability is at least $w/2\ge 1/2-T\delta$. The worst-case expected absolute error is at least $w(d-\eta N)$.
+\end{corollary}
+\begin{proof}
+At a common history use the same random query. The common mass of the two conditional output laws is at least $(1-2\delta)_+$ by the triangle inequality. Couple on that mass and use common update randomness. At least $w$ of the final law can be coupled identically. On this event the preceding two-point inequalities apply at the smaller radius. Bernoulli's inequality gives the linear bound.
+\end{proof}
+A common detector response, including any classical coarse graining, preserves exact equality and costs no factor in $T$. The perturbed bound is for hypothesis-dependent errors. Its content diminishes as $T\delta$ grows. The hypothesis on target motion is separate from the bound on detector statistics.
+
+\section{Why polynomial cutoffs fail for the counting model}
+Products of edge signs around cycles are the classical consistency test for vertex signs \cite{harary}. The next lemma is a ball-growing version of a familiar graph decomposition. For all-negative edge labels the problem is deletion to bipartiteness \cite{gkl}. Small-radius decompositions by vertex deletion \cite[Theorem 1.3]{balls} also apply here, since a whole ball admits signs. We give the elementary quantitative form needed for the entropy estimates.
+
+\begin{lemma}[Patching signs]\label{l:patch}
+On an $n$-vertex graph prescribe a sign product on each edge. Suppose every induced subgraph on at most $2r+1$ vertices permits those products, $r\ge1$. If $n<(1+\epsilon)^r$ with $\epsilon>0$, every vertex set $A$ contains a set $K$ of size at least $|A|/(1+\epsilon)$ on which a single sign assignment works.
+\end{lemma}
+\begin{proof}
+On any radius-$r$ ball take products along fixed shortest paths from the center. The union of the paths to two adjacent vertices has at most $2r+1$ vertices. A valid assignment there checks the proposed product on that edge. Thus the whole ball is feasible.
+
+Start with $U=A$. Center a ball at a vertex in $U$ and put $U_j=U\cap B_j$. For some $j<r$ we have $|U_{j+1}|\le(1+\epsilon)|U_j|$, since otherwise $|U_r|>n$. Keep $U_j$, discard $U_{j+1}\setminus U_j$ and continue on $U\setminus U_{j+1}$. No retained piece has an edge to a later piece. Summing the size bound proves the claim.
+\end{proof}
+
+\begin{theorem}[Exponential size requirement]\label{t:size}
+Assume the data in Theorem~\ref{t:four} agree. Let the states be pure with site occupations at most $E>0$, and $r=\lfloor(k-1)/2\rfloor\ge1$. For any nonempty target $A$ of size $a$ and either entropy,
+\[
+ |\Delta S(A)|\le 2g(E)a(1-a^{-1/r}).
+\]
+In particular if $|\Delta S(A)|\ge\gamma a$ for $\gamma>0$, then
+\[
+                a\ \ge\ \big(1+\gamma/(2g(E))\big)^r .
+\]
+\end{theorem}
+\begin{proof}
+On $A$ join sites with nonzero cross-covariance blocks. By Theorem~\ref{t:four} a nonzero block fixes a unique relative sign, and every set of at most $k$ sites is feasible. Apply Lemma~\ref{l:patch} with $n=a$ to obtain matching reduced states up to signs on $K$. Deleting one site costs at most its entropy, by subadditivity applied to the set and to its complement using purity. For $S_2$ the same proof uses Gaussian subadditivity from the determinant inequality for positive blocks \cite{renyi}. Each one-site entropy is at most $g(E)$ by thermal maximality and $S_2\le\vn$. Therefore $|\Delta S(A)|\le2g(E)(a-|K|)$. Let $1+\epsilon$ decrease to $a^{1/r}$. The exponential bound follows from $1-u^{-1}\le u-1$ for $u\ge1$. This also implies \eqref{eq:quick}.
+\end{proof}
+
+For exact data the midpoint of the supremum and infimum of the compatible target entropies has worst-case error at most half this diameter bound. It is optimal on each such set of data by the triangle inequality. This observation gives no sampling guarantee.
+
+\paragraph{A spectral consequence without detectors.}
+In \eqref{eq:shear} suppose $B_{AA}=0$ for both candidates. Then $Y_T=(I+B^2)_{TT}$ for every $T\subseteq A$. Equality of just the small-set purities gives equality of the corresponding principal minors, since $\tr\rho_T^2=(\det Y_T)^{-1/2}$. Apply Lemmas~\ref{l:minor} and~\ref{l:patch} to the scalar matrices $(I+B^2)_{AA}$. The same bounds hold for both entropies, even with no counting assumption. This includes either side of a bipartite shear. In particular changing the underlying finite group or the edge weights in such examples cannot produce an extensive gap at $k=N^\alpha$ for any fixed $\alpha>0$.
+
+\begin{proposition}[Every cut of a bipartite shear]\label{p:bip}
+Suppose two real zero-diagonal shears \eqref{eq:shear} have bipartite support and agree on all marginal spectra through $k\ge2$. Their covariances agree up to signs on every set of size at most $\lfloor k/2\rfloor$. Thus under the same site occupation bound, Theorem~\ref{t:size} holds on \emph{any} target with $r=\lfloor(\lfloor k/2\rfloor-1)/2\rfloor$ when $r\ge1$.
+\end{proposition}
+\begin{proof}
+Write $B,B'$ for the shears. The spectra determine the mode lists as explained in Section~\ref{sec:cdf}. Singleton traces give the squared row norms. Subtract the trace for $\{i,j\}$ from the sum of the two singleton traces to obtain $2B_{ij}^2$. Thus the supports and absolute weights agree. Label each edge by $B'_{ij}/B_{ij}$.
+
+If a cycle of length at most $k$ has negative label product, take a shortest one. A chord would split it into two shorter cycles, one negative. Thus it is chordless. By bipartiteness its vertex set $C$ has size $2j$. We claim
+\[
+ \sum_{S\subseteq C}(-1)^{|C|-|S|}\tr(Y_S^j)
+       =(-1)^j\,4j\prod_{\{u,v\}\in E(C)}B_{uv},
+\]
+using trace zero for the empty set. In the expansion of \eqref{eq:shear} any factor $I$ or $(B^2)_{SS}$ leaves at most $2j-1$ indices restricted to $S$. The intermediate index in the full square is unrestricted. Inclusion-exclusion cancels these terms. In $(-1)^j\tr(B_{SS}^{2j})$ the surviving walks visit all $2j$ vertices, hence run around the chordless cycle with two orientations and $2j$ starting points. The formula contradicts equality of the spectra since the edge product changes sign.
+
+On any observed set of at most $\lfloor k/2\rfloor$ vertices prescribe a relative sign for each path of one or two edges between observed vertices, even through an unobserved intermediate vertex. Its value is the product of the labels. An inconsistent system has a negative simple cycle of constraints, allowing loops and parallel edges. Concatenating the paths gives a negative closed walk of length at most $k$. Splitting at repeated vertices and removing backtracks yields a negative simple cycle, already excluded. Therefore signs exist and conjugate both $B_{SS}$ and $(B^2)_{SS}$ term by term. Equation~\eqref{eq:shear} completes the proof.
+\end{proof}
+
+Bipartiteness matters for this argument. Take two triangles meeting in one vertex and reverse one edge of one triangle. Every cut graph is a forest, so row and column signs preserve the singular values across every cut. Yet vertex signs preserve both triangle products, and an overall reversal flips both. Neither possibility explains the single flipped triangle.
+
+\begin{proposition}[A necessary cancellation on general supports]\label{p:generic}
+Let $B,B'$ be any two zero-diagonal shears with matching spectra through $k\ge3$. Suppose that on each even vertex set of size at most $k$ no nonempty sum of products of $B$ along distinct undirected Hamiltonian cycles of the induced \emph{nonzero support graph} vanishes. For any fixed support this holds outside a finite union of proper algebraic sets. Under the occupation bound, for either entropy and every target $A$,
+\[
+ \frac{|\Delta S(A)|}{N}\le 2g(E)(1-N^{-1/r}),\qquad
+ r=\lfloor(k-1)/2\rfloor .
+\]
+\end{proposition}
+\begin{proof}
+In the inclusion-exclusion identity for $2j$ vertices, $j\ge2$, sum the right side over all undirected Hamiltonian cycles on those vertices. The proof is unchanged. Subtract the two identities and divide by $2(-1)^j4j$. The resulting zero is the sum of the products for precisely those cycles whose sign changed. On any fixed simple graph these products are distinct monomials in its nonzero edge weights. This proves both the algebraic assertion and balance of every even simple cycle of length at most $k$ under the hypothesis.
+
+Keep only the edges across $A,A^c$. This graph is bipartite whatever the original support. Every set of at most $k$ vertices now admits the prescribed signs. Lemma~\ref{l:patch} on all $N$ vertices gives agreement up to row and column signs of the rectangular crossing blocks after removing at most $q=N(1-N^{-1/r})$ rows and columns in total.
+
+For a crossing matrix $X$, the target entropy depends only on its singular values. Removing one row changes this entropy by at most $g(E)$. Indeed form the pure shear with crossing block $X$ and zero internal blocks. Removing a row gives exactly the mode list of the remaining row sites in that state. Use the one-site inequality in the proof of Theorem~\ref{t:size}. The same applies to a column by transposition. All successive row and column norms are nonincreasing. Applying the estimate to the two matrices gives the claim.
+\end{proof}
+
+Thus a polynomial-cutoff counterexample within the shear family would require exact cancellations among cycle products. This condition only concerns weights on a fixed support. It places no restriction on exceptional weights chosen deliberately.
+
+\paragraph{What this leaves open.}
+For general states equal spectra do not supply the prescribed signs. Even separate changes of quadrature frame can change \eqref{eq:prob} while preserving all marginal spectra. The unrestricted existence question remains open.
+
+\section{How many modes must move?}\label{sec:cdf}
+Suppose all squared symplectic eigenvalues on every cut lie in $[1,L]$ for fixed $L>1$. For two mode lists $u,v$ on a target $A$ define their counting discrepancy by
+\[
+ D(u,v)=\sup_t\left|\#\{i:u_i\le t\}-\#\{i:v_i\le t\}\right|.
+\]
+The count is unnormalized. If the small reduced spectra agree through $k$ sites, then
+\begin{equation}\label{eq:power}
+              \Delta\sum_i y_i^j=0,\qquad 0\le j\le\lfloor k/2\rfloor .
+\end{equation}
+Indeed the reduced density eigenvalues are products of geometric weights. Divide by the largest eigenvalue and take the largest remaining ratio below one. Subtract the multiset multiplied by this ratio from the original multiset to remove one geometric factor. Iterate, filling unused modes with vacuum. Every positive eigenvalue has finite multiplicity. This recovers the squared modes. With $\Omega$ the direct sum of one-site symplectic forms, the power sum for $j>0$ is $(-1)^j\tr[(\Omega_A\Gamma_A)^{2j}]/2$. Each term visits at most $2j$ sites. Inclusion-exclusion over subsets recovers the sum with each exact support and gives \eqref{eq:power}. This is the moment argument of \cite{previous}.
+
+The argument below uses polynomial approximation of a derivative in $L^1$, a classical problem \cite{approx}. In this setting the derivative is singular at the vacuum endpoint. The explicit polynomial construction gives a bound uniform over all finite lists, including repeated vacuum modes.
+
+\begin{theorem}[Discrepancy bound]\label{t:cdf}
+Let $u,v$ be equal-length lists in $[1,L]$ with matching powers through degree $2m$, $m\ge1$. Then
+\begin{equation}\label{eq:cdf}
+ \boxed{\quad\left|\sum_i H(u_i)-\sum_i H(v_i)\right|
+             \le\frac{32L}{m^2}\,D(u,v).\quad}
+\end{equation}
+For Gaussian states satisfying \eqref{eq:power} take $m=\lfloor k/4\rfloor$ when $k\ge4$.
+\end{theorem}
+
+\begin{proof}
+Write $\Delta f=\sum_i f(u_i)-\sum_i f(v_i)$. Every increasing function $f$ on $[1,L]$ satisfies $|\Delta f|\le D(u,v)(f(L)-f(1))$ by telescoping on the ordered union of the two lists. We will subtract a polynomial so that the remaining function is increasing with small total variation.
+
+Use the identity
+\[
+ H(y)=1-\log 2+\tfrac12\int_0^1\log(y-x^2)\,dx ,
+\]
+obtained by integrating $\log(\sqrt y-x)+\log(\sqrt y+x)$. The endpoint at $y=1$ is integrable. Put $\lambda=m/\sqrt L$ and use the second-kind Chebyshev polynomial $U_m$ to form
+\[
+ K(y)=U_m\big(1-(y-1)/L\big)^2,\qquad
+ B(z)=\frac1{\sqrt z(1+\lambda\sqrt z)^2},\quad z>0.
+\]
+For $0<x<1$ the polynomial
+\[
+             p_x(y)=\frac{1-K(y)/K(x^2)}{y-x^2}
+\]
+has degree at most $2m-1$. A primitive $P_x$ of $p_x$ is therefore annihilated by $\Delta$. For $1<y<L$ we claim
+\begin{equation}\label{eq:residual}
+ 0\le\frac{d}{dy}\big(\log(y-x^2)-P_x(y)\big)
+ =\frac{K(y)}{K(x^2)(y-x^2)}
+ \le16 B(y-1)B(1-x).
+\end{equation}
+Indeed for $0<z<1$, the sine formula gives $|U_m(1-z)|\le\min(m+1,z^{-1/2})$. For $z\ge0$,
+\[
+ U_m(1+z)\ge (m+1)(1+m(m+2)z/3)
+             \ge (m+1)(1+m\sqrt z)/2 .
+\]
+For the first inequality, $U_0=1$, $U_1=2+2z$ at $1+z$, and consecutive differences increase by $2zU_j(1+z)$ at step $j$. Hence $U_j(1+z)\ge j+1$ and summing twice gives the displayed estimate. Consequently
+\[
+ \sqrt{K(y)}\le\frac{2(m+1)}{1+\lambda\sqrt{y-1}},\qquad
+ \sqrt{K(x^2)}\ge\frac{(m+1)(1+\lambda\sqrt{1-x})}{2}.
+\]
+Together with $y-x^2\ge\sqrt{(y-1)(1-x)}$ these bounds prove \eqref{eq:residual}. Since $\int_0^\infty B(z)\,dz=2/\lambda$, the variation in $y$ is at most $32 B(1-x)/\lambda$. Apply the increasing-function estimate and then integrate in $x$, including the factor $1/2$. The result is $32D(u,v)/\lambda^2$.
+\end{proof}
+
+\begin{corollary}[A common restriction]\label{c:restriction}
+Suppose $q$ sites can be removed from $A$ so that the remaining mode lists agree. Under \eqref{eq:power} and the ceiling, for $m=\lfloor k/4\rfloor\ge1$,
+\begin{equation}\label{eq:boundary}
+                    |\Delta\vn(A)|\le 64Lq/m^2.
+\end{equation}
+\end{corollary}
+\begin{proof}
+For $t\ge0$ the number of squared modes at most $t$ equals the number of nonpositive eigenvalues of $\Gamma_A+\mathrm i\sqrt t\,\Omega_A$. Indeed Williamson congruence gives blocks with eigenvalues $\sqrt{y_i}\pm\sqrt t$. The inertia is unchanged by congruence. Deleting $q$ sites deletes $2q$ rows and columns. Ordinary Hermitian interlacing places the original count between the retained count and that count plus $2q$ \cite{interlace}. Both lists have the same retained count. Thus $D\le2q$. Apply Theorem~\ref{t:cdf}.
+\end{proof}
+
+\filbreak\begin{theorem}[Polynomial system sizes]\label{t:poly}
+Fix $p>1$ and $L>1$. For $N$ even and $N\le k^p$, take pure centered Gaussian pairs satisfying the all-cut ceiling $L$. Write $W_{k,p}(L)$ for the supremum of $|\Delta\vn(A)|/N$ over these sizes and all balanced cuts. Impose one of the following conditions on the pairs, using the same condition throughout each supremum.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item The three-probe data agree through $k$.
+\item Both states are bipartite shears with matching marginal spectra through $k$.
+\item Both are zero-diagonal shears as in Proposition~\ref{p:generic}, with matching marginal spectra through $k$.
+\end{enumerate}
+For each choice and all sufficiently large $k$,
+\[
+ \frac{L-1}{8e(k+1)^3}\le W_{k,p}(L)\le C_{p,L}\frac{\log k}{k^3},
+ \qquad
+ \boxed{\ \lim_{k\to\infty}\frac{\log W_{k,p}(L)}{\log k}=-3.\ }
+\]
+\end{theorem}
+\begin{proof}
+In all cases we have \eqref{eq:power} through the original cutoff. For the first two cases, by Theorem~\ref{t:four} or Proposition~\ref{p:bip}, Lemma~\ref{l:patch} gives a common restriction up to signs. As in Theorem~\ref{t:size}, the minimum number $q$ of deleted sites is at most $a(1-a^{-1/r})\le a\log(a)/r$, where $a=N/2$ and $r$ grows linearly in $k$. Apply Corollary~\ref{c:restriction}. The argument needs no bound on the site occupations. It also gives the upper estimate on an independent target of size $a\le k^p$, normalized by $a$, under local spectral agreement.
+
+For the third case use the crossing submatrix from Proposition~\ref{p:generic}. Pad removed rows and columns with zeros. Each deletion subtracts a positive matrix of rank at most one from the Gram matrix on the opposite side. Thus at every positive threshold the count of singular values above it decreases by at most one, by interlacing. The two padded matrices have identical singular values. Hence $D\le N(1-N^{-1/r})$ for the original squared-mode lists, also at the vacuum endpoint by a limit. Apply Theorem~\ref{t:cdf}.
+
+For the lower bound we use a version of the ring calculation in \cite{ring}. Related cycle spectra appear in the moment-matching examples of \cite{jin}. Let $h=k+1$, $c=L-1$. Let $T_s$ be the cyclic shift on $h$ letters with wrap sign $s=\pm1$. Take \eqref{eq:shear} with
+\[
+ B_s=\begin{pmatrix}0&M_s\\ M_s^\top&0\end{pmatrix},
+ \qquad M_s=\tfrac{\sqrt c}{2}(I-T_s).
+\]
+The norm is at most $\sqrt c$, giving the ceiling on every cut. The support is a cycle on $2h\le k^p$ sites for large $k$. At most $k$ observed vertices leave two adjacent vertices unobserved, since the independence number is $h$. Move the differing sign to their shared edge by vertex signs along the complementary path. No one- or two-edge path between observed endpoints sees that edge. This gives agreement in all three models. The cycle has no shorter simple cycle, so the extra hypothesis in the third case is vacuous.
+
+The first half has squared modes $y(\theta)=1+c(1-\cos\theta)/2$ at the angles $2\pi j/h$ or $(2j+1)\pi/h$, $0\le j<h$, respectively. For $0<x<1$ put $a_x=1-x^2$ and
+\[
+ \rho=\frac{\sqrt{a_x+c}-\sqrt{a_x}}{\sqrt{a_x+c}+\sqrt{a_x}}
+     =\exp\!\big(-2\operatorname{arsinh}\sqrt{a_x/c}\big).
+\]
+Factor $y(\theta)-x^2$ as a positive constant times $|1-\rho e^{\mathrm i\theta}|^2$. The half logarithm is a constant minus $\sum_{\ell\ge1}\rho^\ell\cos(\ell\theta)/\ell$. Summing on the two grids removes every frequency except odd multiples of $h$ in their difference. All survivors have the same sign. The integral for $H$ gives
+\[
+ \frac{|\Delta\vn(A)|}{2h}
+ =\frac1h\int_0^1\sum_{\substack{j\ge1\\j\ {\rm odd}}}\frac{\rho^{jh}}j\,dx
+ \ \ge\ \frac1h\int_0^1\rho^h\,dx .
+\]
+On $1-c/(8h^2)\le x<1$ we have $a_x\le c/(4h^2)$, so $\rho^h\ge e^{-1}$. This proves the lower bound. Repeating independent copies preserves the normalized gap and local agreement, so one can also take $N$ asymptotic to $k^p$.
+\end{proof}
+
+The ring constant can also be read off directly. With $N=2h$ the normalization here gives
+\[
+ h^3\frac{|\Delta\vn(A)|}{N}\longrightarrow\frac{7\zeta(3)}{32}(L-1).
+\]
+Indeed put $w=h\sqrt{(1-x)/c}$. The term for odd $j$ tends after rescaling to $2cw\exp(-2\sqrt2\,jw)/j$ in the integral over $w>0$. Extend the integrand by zero beyond $h/\sqrt c$. Since $\operatorname{arsinh}(t)/t$ has a positive lower bound on $0<t\le 1/\sqrt c$, the integrands are bounded by $2cw\exp(-b_c jw)/j$ for some $b_c>0$. Their integrals sum absolutely. The limiting sum is $(c/4)\sum_{j\ {\rm odd}}j^{-3}$. The numerical check at $L=2$ and $h=256$ gives $0.26295665$.
+
+\section{A sharp rate on folded cubes}
+The discrepancy estimate permits arbitrary matrix-valued edge weights in a family where the scalar Fourier argument of \cite{previous} need not apply.
+
+\begin{proposition}\label{p:cube}
+Let $n=2k+4$. Index labels by the $(2n-1)$-bit strings with an equal number of internal indices at each string. Use doubled shears with cross blocks $M_\pm=P\pm Q$ and their transposes. Allow arbitrary real blocks for $P$ within a string or between strings at Hamming distance one. Allow $Q$ only between complementary strings. Require $\|M_\pm\|_{\mathrm{op}}\le\sqrt{L-1}$. Then all local covariances through $k$ agree up to site signs. At fixed $L>1$ the supremum of the absolute first-half von Neumann gap divided by $N$ in this class has order $\Theta_L(k^{-5/2})$.
+\end{proposition}
+\begin{proof}
+Assign to $u$ a height for each string $v$ given by the number of matching bits minus $n$. A one-bit move changes it by one, and complementation sends it to $-1-h$. The height at $v=u$ is $n-1>2k+2$. The gap argument in Theorem~\ref{t:risk} applies directly to the full doubled matrices, including internal indices and transposed entries. Equation~\eqref{eq:shear} and the operator norm give the ceiling on every cut.
+
+For the explicit deletion argument give both halves the sign $+1$ below weight $n$ and $-1$ at weight at least $n$. Complementary strings always have opposite signs. The only problematic one-bit edges join weights $n-1$ and $n$. Delete first-half sites at both weights. For every remaining first-half row the proposed signs on that row and on \emph{all} columns align $M_+$ and $M_-$. The retained Gram matrices therefore agree up to signs. The deleted fraction is
+\[
+       \frac{2\binom{2n-1}{n-1}}{2^{2n-1}}
+       =\frac{2\binom{2n}{n}}{4^n}=O(n^{-1/2}).
+\]
+Corollary~\ref{c:restriction} proves the upper bound, independently of the internal dimension.
+
+For the matching lower bound take scalar blocks, the sum of all single-bit flips for $P$ and the complement flip for $Q$, both scaled by $\sqrt{L-1}/(2n)$. The norm bound follows by the triangle inequality. The folded-cube calculation in \cite{previous}, Section 7, gives
+\[
+               \frac{|\Delta\vn|}{N}\ge
+               \frac{L-1}{128\,n^{5/2}}\quad\text{if }L-1\le n^2 .
+\]
+The Lean witness uses two identical copies, which leaves the ratio unchanged.
+\end{proof}
+
+\paragraph{Why an unrestricted counting bound fails.}
+One might try to prove $D=O(N/\sqrt{k})$ for all pairs by local spectral agreement. Even the ceiling allows a counterexample. In the construction of \cite{previous}, Sections 3--4, the full negative sector has a nonnegative multiplier of mean one whose nonzero values are at least $1320$. At most $1/1320$ of its dimension contributes to its rank. The full positive multiplier has absolute value at least ten and is invertible. Compress both sectors of dimension $d_0$ to dimension $D_0\ge0.99d_0$, as permitted there. Rank cannot increase on the negative side. On the positive side the nullity is at most $d_0-D_0$, since the full invertible map sends the compressed kernel injectively into the omitted space. Scale both cross blocks by a common positive factor small enough for the ceiling. This preserves all local signs and every nullity. At $t=1$ the counting difference is at least
+\[
+        D_0-d_0/1320-(d_0-D_0)>0.98D_0 .
+\]
+Such a count can arise from modes arbitrarily close to vacuum. Their entropy contribution can be arbitrarily small. Controlling how far these modes move is a separate question.
+
+\paragraph{Two open questions.}
+With an occupation bound alone, can equality of marginal spectra through $k=\lfloor N^\alpha\rfloor$ coexist with an extensive gap on a half, for some $\alpha>0$? Our results exclude this for the three-probe data and for every cut of bipartite shears. Proposition~\ref{p:generic} also excludes generic weights on any fixed shear support. For the unrestricted spectral problem with a ceiling, write $V_k(L)$ for the supremum of the absolute half-system von Neumann gap per site over all sizes. The bounds remain
+\[
+           c_L k^{-5/2}\le V_k(L)\le C_L k^{-2}
+\]
+for sufficiently large $k$. Proposition~\ref{p:cube} rules out closing this gap by changing the edge matrices on the stated folded-cube support.
+
+\section{Verification and scope}
+The supplement contains 63 Lean modules, including 41 carried forward from the preceding project. Lean 4.34.1 checked each module against pinned Mathlib. LeanChecker replayed the project declarations against their imports. The reported main results depend on propositional extensionality, classical choice and the quotient axiom. These checks concern precise mathematical statements at the covariance, finite-list and probability-law levels.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.36\linewidth}p{.61\linewidth}@{}}
+\toprule
+Lean declaration & Scope\\
+\midrule
+\raggedright\texttt{three\_characterization} & Equivalence of the three vacuum formulas and common signs on all tested sets, for positive definite real covariances. Includes Schur elimination, induction to four probes, interpolation, the simultaneous limit, scalar minors and the polynomial argument.\\[3pt]
+\texttt{photon\_cutoff} and \newline\texttt{Witness.local\_data} & Fixed-energy shear witnesses for every $k$, both extensive entropy differences and equality of mixed count coefficients after separate centered channels.\\[3pt]
+\texttt{operational\_cutoff} and \newline\texttt{Witness.robust} & Adaptive discrete laws realizing the generating formula, equality of ideal memory laws and two-point bounds under perturbations. The base radius is $3N/40$.\\[3pt]
+\texttt{three\_barrier} and \newline\texttt{independent\_barrier} & Exponential size bounds given one-site entropy inequalities. The probe theorem uses the ambient size $N$ and assumes invariance under signs. The independent-target theorem uses $|A|$ and proves invariance from the mode matrices.\\[3pt]
+\texttt{thermal\_cdf\_bound} & The full finite-list inequality \eqref{eq:cdf}, including vacuum, with power matching and the counting bound as hypotheses.\\[3pt]
+\texttt{interlace\_gap} and \newline\texttt{four\_rate} & Bound \eqref{eq:boundary} given counting interlacing. The four-probe version combines this with signs and patching using ambient size, conditional on matched lists, the ceiling and invariance.\\[3pt]
+\texttt{three\_rate} & The explicit three-probe upper estimate for $\log N\le p\log k$, under the same inputs as \texttt{four\_rate}.\\[3pt]
+\texttt{folded\_witness} & The earlier scalar lower construction, including its local mode equalities and the ceiling on all cuts.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The Gaussian operator formulas, physical realization of the count laws, entropy inequalities, symplectic interlacing and general moment reduction are external inputs or paper proofs. The two-setting counterexample, the connected extension for arbitrary $E$, Propositions~\ref{p:bip} and~\ref{p:generic}, the crossing-matrix and ring arguments in Theorem~\ref{t:poly}, the block-cube separator and the final rank example are on paper. The formal protocols use discrete probability mass functions. The paper coupling argument also applies with measurable randomization on standard Borel spaces. The Python checks illustrate small instances and do not replace the proofs.
+
+\paragraph{Status.}
+Preprint. This work has not been peer reviewed. Priority has not been established. OpenAI Codex assisted with the mathematics, formalization, checks and writing.
+
+\begin{thebibliography}{10}\small
+\bibitem{review} C. Weedbrook et al., Gaussian quantum information, \arxiv{1110.3234}.
+\bibitem{fidelity} L. Banchi, S. L. Braunstein and S. Pirandola, Quantum fidelity for arbitrary Gaussian states, \arxiv{1507.01941}.
+\bibitem{marginal} J. Eisert, T. Tyc, T. Rudolph and B. C. Sanders, Gaussian quantum marginal problem, \arxiv{quant-ph/0703225}.
+\bibitem{local} G. Giedke and B. Kraus, Gaussian local unitary equivalence of $n$-mode Gaussian states and Gaussian transformations by local operations with classical communication, \arxiv{1311.0509}.
+\bibitem{squeeze} O. Casta\~nos et al., Squeezing operator and squeeze tomography, \arxiv{quant-ph/0408110}.
+\bibitem{parity} V. I. Man'ko et al., On the meaning and interpretation of tomography in abstract Hilbert spaces, Section 4.4, \arxiv{quant-ph/0510156}.
+\bibitem{cerf} J. Fiur\'a\v{s}ek and N. J. Cerf, How to measure squeezing and entanglement of Gaussian states without homodyning, \arxiv{quant-ph/0311119}.
+\bibitem{bell} A. Lezama and A. Auyuanet, Bell non-locality in two-mode Gaussian states revealed via local squeezing, \arxiv{2309.03016}.
+\bibitem{total} A. Avagyan, E. Knill and S. Glancy, Multi-mode Gaussian state analysis with total photon counting, \arxiv{2209.14453}.
+\bibitem{kumar} C. Kumar, R. Sengupta and Arvind, Optimal characterization of Gaussian channels using photon-number-resolving detectors, \arxiv{2004.06649}.
+\bibitem{laser} G. S. Thekkadath et al., \href{https://doi.org/10.1103/PRXQuantum.3.020336}{PRX Quantum 3, 020336} (2022).
+\bibitem{sudak} N. Sudak et al., Efficient characterization of $N$-beam Gaussian fields through photon-number measurements, \arxiv{2506.05084}.
+\bibitem{he} Z.-S. He et al., Experimental detection of entanglement in multimode Gaussian states from high-order intensity correlation moments, \arxiv{2604.27567}.
+\bibitem{heinzel} P. Heinzel and R. Sondenheimer, Exploiting higher-order correlation functions for photon-statistics-based characterization and reconstruction of arbitrary Gaussian states, \arxiv{2510.09083}.
+\bibitem{ba} L. Banchi and U. L. Andersen, Learning Gaussian boson sampling experiments from their samples, \arxiv{2612.27128}.
+\bibitem{previous} A. R. Motavalli, \href{https://doi.org/10.5281/zenodo.25519514}{Bounded energy does not make local spectra sufficient}, Zenodo preprint, version 1.0.0 (2026).
+\bibitem{hiding} K. K. Sabapathy and A. Winter, Bosonic data hiding, \arxiv{2102.01622}.
+\bibitem{wang} Y. Wang and G. Smith, Gaussian quantum data hiding, \arxiv{2502.00670}.
+\bibitem{engel} G. M. Engel and H. Schneider, \href{https://people.math.wisc.edu/hans/paper_archive/scanned_papers/hs062.pdf}{Matrices diagonally similar to a symmetric matrix}, Linear Algebra Appl. 29 (1980), 131--138.
+\bibitem{cycles} J. Urschel, V.-E. Brunel, A. Moitra and P. Rigollet, Learning determinantal point processes with moments and cycles, \arxiv{1703.00539}.
+\bibitem{minors} V.-E. Brunel and J. Urschel, Recovering a magnitude-symmetric matrix from its principal minors, \arxiv{2404.06302}.
+\bibitem{counts} E. Fitzke, F. Niederschuh and T. Walther, Simulating the photon statistics of multimode Gaussian states by automatic differentiation of generating functions, \arxiv{2209.05330}.
+\bibitem{harary} F. Harary, \href{https://doi.org/10.1307/mmj/1028989917}{On the notion of balance of a signed graph}, Michigan Math. J. 2 (1953--54), 143--146.
+\bibitem{gkl} E. Gy\H{o}ri, A. V. Kostochka and T. \L uczak, \href{https://kostochk.web.illinois.edu/docs/old/dm97gl.pdf}{Graphs without short odd cycles are nearly bipartite}, Discrete Math. 163 (1997), 279--284.
+\bibitem{balls} S. Har-Peled and S. Rahul, Two (known) results about graphs with no short odd cycles, \arxiv{1810.01832}.
+\bibitem{renyi} G. Adesso, D. Girolami and A. Serafini, Measuring Gaussian quantum information and correlations using the R\'enyi entropy of order 2, \arxiv{1203.5116}.
+\bibitem{approx} D. Dryanov and P. Petrov, \href{https://doi.org/10.1155/2012/435945}{Canonical sets of best $L^1$-approximation}, 2012, Article ID 435945.
+\bibitem{ring} A. R. Motavalli, \href{https://doi.org/10.5281/zenodo.25517028}{How much Gaussian entanglement can local spectra miss?}, Zenodo preprint (2026).
+\bibitem{jin} Y. Jin, C. Musco, A. Sidford and A. V. Singh, \href{https://proceedings.mlr.press/v195/jin23a.html}{Moments, random walks, and limits for spectrum approximation}, PMLR 195 (2023), 5373--5394.
+\bibitem{interlace} R. Bhatia and T. Jain, On symplectic eigenvalues of positive definite matrices, \arxiv{1803.04647}.
+\end{thebibliography}
+\end{document}
