@@ -1,8 +1,9 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{lmodern}
-\usepackage{amsmath,amssymb,amsthm,booktabs}
-\usepackage[expansion=false]{microtype}
+\renewcommand{\encodingdefault}{TU}
+\DeclareMathSizes{10}{10}{8}{6}
+\usepackage{amsmath,amssymb,amsthm}
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{20,75,118}
 \usepackage[colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=ink]{hyperref}
@@ -26,7 +27,7 @@ pdfauthor={Ali Reza Motavalli},pdfkeywords={Gaussian states, photon counting, ma
 \raggedbottom
 \title{\vspace{-2.2em}What local photon counts reveal\\about Gaussian entanglement}
 \author{Ali Reza Motavalli\thanks{Independent researcher.}}
-\date{22 December 2026}
+\date{25 December 2026 (revised)}
 \begin{document}
 \maketitle
 
@@ -34,7 +35,7 @@ pdfauthor={Ali Reza Motavalli},pdfkeywords={Gaussian states, photon counting, ma
 \newcommand{\E}{\mathbb E}
 \newcommand{\F}{\mathbb F}
 \begin{abstract}
-What can photon counting reveal if only $k$ oscillators are observed on each fresh copy? For centered Gaussian states, three choices of a squeezed vacuum test per oscillator determine exactly the information available from all joint photon counts after separate centered Gaussian channels. Two fixed pure vacuum probes already fail on one pure mode. The ambiguity on each observed set consists of independent phase rotations by $\pi$. Different sets may require inconsistent rotations.
+What can photon counting reveal if only $k$ oscillators are observed on each fresh copy? For centered Gaussian states, three choices of a squeezed vacuum test per oscillator determine exactly the information available from all joint photon counts after separate centered Gaussian channels. Two fixed pure vacuum probes already fail on one pure mode. The ambiguity on each observed set consists of independent phase rotations by $\pi$. Different sets may require inconsistent rotations. We give polynomial-size exact designs: a fixed mixed-load menu and a two-round bounded-squeezing pure menu using a short-cycle basis. The graph determines an exact observation cutoff and sharp parity ambiguity, and we bound the selected cycle-setting contrast in terms of the edge blocks.
 
 At every positive occupation bound there are connected pure states for which these inconsistencies hide an extensive entropy difference, even as $k$ tends to infinity. We prove lower bounds on estimation error under adaptive sampling and noise. Conversely, a constant gap per site forces the system size to grow at least exponentially in $k$. This rules out polynomial cutoffs for this measurement model and for all cuts of bipartite shears with matching small spectra. Under a collective spectral ceiling we bound the entropy gap by the discrepancy of the mode counting functions times $O(k^{-2})$. For these classes this gives exponent $3$ up to logarithms when the system size is polynomial in $k$. On a family of signed folded cubes we obtain a sharp $k^{-5/2}$ rate. The unrestricted marginal-spectrum problem remains open.
 \end{abstract}
@@ -176,6 +177,516 @@ The eigenvalues of $Y_S$ are the squared symplectic eigenvalues, by undoing the 
              p_+=2/\sqrt{27},\qquad p_-=2/5.
 \]
 The supplement checks all $6\cdot3+15\cdot9=153$ smaller vacuum tests exactly, and all $264$ tests when the identity setting is included.
+
+% Additive section: polynomial local-photon-counting settings.
+\subsection{Polynomial settings for exact covariance identification}
+\label{ss:polynomialsettings}
+The exponential menu above is a convenient explicit uniform design, not an
+information-theoretic requirement. Here one \emph{setting} returns one exact
+joint all-zero probability on the named sites (one real number, not the
+whole binary outcome table). We give two complementary polynomial-size
+designs. These are exact-identification results; they do not imply uniform
+finite-shot stability at any particular sharp statistical exponent. The second design uses only pure squeezed-vacuum tests.
+
+\begin{theorem}[Polynomial nonadaptive mixed-load design]\label{t:polymixed}
+Put $p=N(2N+1)$. There exist $2p+1$ fixed settings on all $N$ sites,
+using only separate centered one-mode squeezers followed by known local
+attenuations and counting, whose joint all-zero probabilities identify
+every centered Gaussian covariance up to site parity. The load matrices
+can all have rational entries with determinant strictly larger than one.
+More precisely, for
+\[
+ F_V(D)=\det(V+\bigoplus_iD_i),
+\]
+write $c(V)$ for its finite vector of coefficients in the $3N$ independent
+real coordinates of the symmetric blocks $D_i$. For an open dense set of
+$2p+1$ load tuples in the domain $D_i>0$, $\det D_i>1$ there is a positive
+constant $c_*$, depending on the chosen tuple, such that for every two
+positive definite real symmetric $2N\times2N$ matrices $V,W$,
+\[
+  \left(\sum_{a=1}^{2p+1}|F_V(D^{(a)})-F_W(D^{(a)})|^2\right)^{1/2}
+   \ge c_*\|c(V)-c(W)\|_2 .
+\]
+In the fixed-setting, one-real-number model any covariance-identifying
+design needs at least $p$ settings, even when restricted to strictly
+physical covariances. Thus the optimal order in that model is $N^2$.
+\end{theorem}
+\begin{proof}
+For a positive symmetric load $D_i$ set $\ell_i=\sqrt{\det D_i}>1$,
+$\eta_i=2/(1+\ell_i)$, and $S_i=(D_i/\ell_i)^{-1/2}$. The matrix $S_i$
+has determinant one, hence is symplectic in two real dimensions.
+Apply $S_i$ followed by pure attenuation of transmissivity $\eta_i$.
+In the vacuum-$I$ convention the output covariance is
+$TVT^\top+\bigoplus_i(1-\eta_i)I_2$ with
+$T=\bigoplus_i\sqrt{\eta_i}S_i$. Adding the vacuum test $I$ and
+conjugating by $T^{-1}$ gives precisely $V+\bigoplus_iD_i$. The
+joint all-zero probability is therefore
+$2^N/(\prod_i\eta_i\sqrt{F_V(D)})$. All factors other than $F_V$ are known
+and positive. In particular a rational load is physically realizable;
+its implementing matrices need not be rational.
+
+We first show $c(V)=c(W)$ if and only if $V,W$ are related by site parity.
+Write $D_i=\left(\begin{smallmatrix}a_i&b_i\\b_i&d_i\end{smallmatrix}\right)$.
+For any site set $S$, extract the coefficient of
+$\prod_{i\notin S}a_i d_i$ in the variables outside $S$ (constant in every
+$b_i$ outside $S$). In the determinant expansion, selecting both these
+diagonal variables at an outside site fixes both of its scalar indices in
+the permutation. There are no other terms with these factors. The
+remaining signed permutation sum is exactly
+$\det(V_S+\bigoplus_{i\in S}D_i)$. Thus equality of coefficient vectors
+implies equality of each subset determinant for all loads, including the
+three pure settings above. The SPD matrix argument in the proof of Theorem~\ref{t:four} gives site
+parity on the whole set, without any uncertainty-relation hypothesis; the
+same SPD statement is the checked \texttt{three\_characterization}. Conversely parity conjugation commutes with block-diagonal
+loads and leaves every determinant unchanged.
+
+The dimension argument is a restricted-evaluation version of the
+secant construction in algebraic compressed sensing \cite{algebraicCS},
+using standard semialgebraic dimension theory \cite{BCR}.
+The coefficient map is polynomial into a finite real Euclidean space.
+Let $K$ be the closure (on its unit sphere) of the nonempty family of
+normalized nonzero differences
+$(c(V)-c(W))/\|c(V)-c(W)\|_2$, with $V,W$ positive definite.
+It is compact and semialgebraic, of dimension at most $2p$: the domain
+has dimension $2p$, normalization is semialgebraic, and semialgebraic
+closure preserves dimension. Each element $q\in K$ represents a nonzero
+polynomial $P_q$ in $s=3N$ variables. A nonzero real polynomial has a
+zero set of semialgebraic dimension at most $s-1$ (or empty).
+Consequently the incidence set of pairs $(q,(D^{(a)})_{a=1}^M)$ with
+$P_q(D^{(a)})=0$ for every $a$, and all loads in the open mixed-load
+domain, has dimension at most $2p+M(s-1)$. This uses the semialgebraic
+fiber dimension inequality. For $M=2p+1$ it is smaller than $Ms$.
+Its projection onto the load tuples is closed relative to that domain
+because $K$ is compact, and has dimension strictly less than $Ms$.
+Its complement is therefore open dense, and contains rational tuples.
+This argument even permits the load tuples to be selected inside any
+specified nonempty open rectangular box of allowed loads. The coefficient
+map, the domain of positive definite matrices and the normalized-direction
+closure are semialgebraic over the rationals. Thus rational tuples can
+in principle be enumerated and the absence of a common zero on $K$
+decided by real quantifier elimination. The open dense complement ensures
+termination in any such rational box; no efficient construction or numerical
+conditioning estimate for this generic menu is asserted.
+
+For any tuple in this complement the continuous function
+$q\mapsto(\sum_a|P_q(D^{(a)})|^2)^{1/2}$ is strictly positive on the compact
+$K$, hence has a positive minimum $c_*$. Homogeneity proves the asserted
+norm comparison, including the zero-difference case. This is stronger
+than point separation but does not bound the dependence of $c_*$ on $N$.
+On a fixed energy-bounded physical covariance set the probabilities for
+the chosen fixed loads are bounded below by positive constants: the
+trace bounds every covariance eigenvalue and the loads are fixed. The
+inverse transformation from probability to determinant then has bounded
+derivative. Thus the displayed comparison controls determinant-polynomial
+data from exact probability differences on that set. It does not
+guarantee any particular on-off statistical estimation rate for entropy.
+In particular the inverse from determinant coefficients to covariance
+modulo parity is not uniformly Lipschitz: take two modes with equal
+fixed thermal diagonal blocks and one cross block $tI_2$, and compare
+to the zero cross block. For sufficiently small $t$ both are strictly
+physical; the parity-orbit covariance distance is of order $|t|$,
+whereas the coefficients of the determinant polynomial differ by
+$O(t^2)$ because a site sign reverses $t$, making all coefficients even
+polynomials in $t$.
+
+For the lower bound, choose one strictly physical covariance with no zero
+cross block (for example, a sufficiently small generic symmetric
+perturbation of a thermal covariance). For $N\ge2$, the
+only site signings fixing this covariance are the common signs.
+Let $\delta>0$ be its minimum distance to a distinct parity image,
+in the Frobenius norm. Choose a strictly physical open ball of radius
+at most $\delta/2$ centered there. It is disjoint from its nontrivial
+parity translates, since parity is an isometry and two open balls of
+these radii and center distance at least $\delta$ cannot intersect.
+For $N=1$ the parity action is trivial and any strictly physical open
+ball suffices. Site parity identifies no
+distinct pair in this neighborhood. A fixed-setting protocol using $M$
+real probabilities would give a continuous injection of an open subset
+of $\mathbb R^p$ into $\mathbb R^M$. If $M<p$, append zeros to obtain a
+continuous injection into $\mathbb R^p$ with image in a proper linear
+subspace, contradicting invariance of domain. This lower bound refers
+only to one scalar probability per setting, and not to recording all
+binary cells or adaptive setting rules.
+\end{proof}
+
+\begin{theorem}[Explicit adaptive pure cycle design]\label{t:cyclemenus}
+Suppose every single-site and pair covariance can be queried, and the
+largest allowed set size is $k\ge2$. Let $G$ be the support graph of the
+nonzero cross blocks, with $n=N$ vertices and $e$ edges. Let $\beta_k$ be
+the dimension over $\mathbb F_2$ of the span of its simple cycles of
+length at most $k$. The complete measurement information of
+Theorem~\ref{t:four} on every set of at most $k$ sites can be identified
+by at most
+\[
+             3N+9\binom{N}{2}+\beta_k
+\]
+adaptive pure product-probe settings, each on at most $k$ sites.
+When the graph is known in advance, the pair term can be replaced by
+$9e$. In particular $\beta_k\le e-N+\#\text{components}$, so the design
+uses $O(N^2)$ settings. If the cycles of length at most $k$ span the
+whole cycle space, this also identifies the full covariance up to site
+parity. For a complete support graph $k=3$ suffices.
+\end{theorem}
+\begin{proof}
+Use the three single-mode probes and all nine pair assignments from
+Theorem~\ref{t:four}. Single blocks are determined exactly and each
+nonzero pair cross block is determined up to one sign, with a closed-form
+constant-size procedure. For a positive block
+$C=\left(\begin{smallmatrix}a&b\\b&c\end{smallmatrix}\right)$,
+write $d=c-a$, $s=(a+c)/2$. From the three determinants $u_\ell$ one
+obtains $d=2(u_1-u_2)/3$ and
+$b=-2(u_3-(u_1+u_2)/2)/3$. The remaining relation is
+$u_1=s^2+(5/2)s+1+(3/4)d-d^2/4-b^2$, with the unique positive root $s$.
+For a pair with diagonal blocks $A_i,A_j$ and unknown cross block $C_{ij}$,
+hold the probe at $j$ fixed at $D_\ell$ and divide the three joint
+determinants by the known $\det(A_j+D_\ell)$. Schur elimination reduces
+these data to the three single-block determinants for
+$A_i-C_{ij}(A_j+D_\ell)^{-1}C_{ij}^{\top}$, which is positive.
+Thus each of the three matrices $C_{ij}M_\ell C_{ij}^{\top}$ is recovered,
+where $M_\ell=(A_j+D_\ell)^{-1}$. The matrices $M_\ell$ span the real
+symmetric $2$-by-$2$ matrices: after multiplying by their denominators
+they are $\operatorname{adj}(A_j+D_\ell)$; the adjugate is linear in
+dimension two, the difference of the first two probes and the
+difference of the third with their average span the traceless space,
+and the three adjugates share a positive trace.
+Writing $C_{ij}=[u\ v]$, linear inversion therefore gives
+$uu^{\top}$, $vv^{\top}$ and $uv^{\top}+vu^{\top}$. If $u\ne0$ choose
+one nonzero coordinate $u_r$ by either square-root sign and recover
+the other coordinate from $uu^{\top}$. The $(r,r)$ and $(i,r)$
+entries of $uv^{\top}+vu^{\top}$ give successively
+$v_r$ and $v_i$ by division by $2u_r$ and $u_r$. If $u=0$, use
+$vv^{\top}$ alone. This includes zero and rank-deficient cross blocks,
+and needs only exact arithmetic and square roots. No global sign
+search is needed at this step. Fix an arbitrary representative
+$C_{ij}$ for each edge and use $C_{ji}=C_{ij}^{\top}$. Every candidate
+is specified by a binary edge sign assignment. Site parity acts by
+multiplying an edge sign by the signs of its endpoints. On a graph these
+gauge classes are exactly the cycle-product characters (choose vertex
+signs along a spanning forest; then each remaining edge records the
+product on its fundamental cycle) \cite{harary,cycles}.
+Two assignments agree up to vertex signs on every induced subgraph with
+at most $k$ vertices if and only if their products agree on every simple
+cycle of length at most $k$. The forward implication is immediate; for
+the reverse, any cycle of such a subgraph has length at most $k$, and
+spanning-forest propagation gives a consistent vertex sign on every
+component. Thus the data sought are exactly the restriction of this
+character to the short-cycle span.
+
+Choose a minimum-total-length cycle basis and retain its cycles of
+length at most $k$. These span the short-cycle space: the minimum basis
+is optimal under greedy matroid selection by length, or equivalently
+one can replace any longer basis cycle needed to represent a missing
+short cycle by that short cycle, reducing the total length. Every basis
+cycle is chordless. Otherwise the chord splits it into two strictly
+shorter simple cycles whose binary sum is the original cycle. At least
+one lies outside the span of the remaining basis, giving a shorter basis.
+A minimum cycle basis can be found in polynomial time by the classical
+algorithm of Horton \cite{horton}; no enumeration of all short cycles
+is required.
+
+For each retained chordless cycle of length $h\ge3$, the induced
+covariance has just two parity classes, distinguished by the product of
+its edge signs. Use the two representative signings that differ only
+at one edge; tree-edge parity transformations justify these representatives
+even if a global extension is not yet known. The representatives are
+symmetric real matrices, and one is the actual covariance up to parity.
+The other need not be positive: we compare its determinant, not a
+hypothetical probability involving its square root. For every cycle edge
+choose a vector $(1,z_i)$, $z_i\in\{0,1,2\}$, so every scalar projection
+$(1,z_i)C_{ij}(1,z_j)^\top$ is nonzero. The product of the projected
+edge polynomials is nonzero and has degree at most two in each variable.
+More constructively, assign the variables in any order, maintaining
+that every partially evaluated edge polynomial is nonzero. A nonzero
+edge polynomial has degree at most one in its next endpoint variable,
+so at most one value of that variable makes it identically zero in
+the remaining variables. Each vertex has two incident edges, hence at
+most two forbidden values. One of the three choices always works.
+This takes only linearly many constant-size checks on the cycle.
+A common two-number grid is not a substitute: on an odd cycle take
+each oriented cross block proportional to
+$J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+Every projected edge is then proportional to $z_{i+1}-z_i$,
+and nonzero projections on all edges would give a two-coloring of
+an odd cycle. This excludes that common two-number-grid trick, not
+arbitrary other two-probe protocols.
+
+For these fixed projections use the pure load $D_i(t)$ from the construction leading to
+\eqref{eq:project}. The projected scalar cycle
+determinant has exactly two Hamiltonian-cycle permutation terms
+(two orientations), with their common sign $(-1)^{h-1}$; all other terms
+are products of fixed points and edge backtracks and are invariant under
+the sign of a single edge. This remains true at $h=3$. Thus the
+projected determinant contrast between representatives is
+$\pm4\prod_{ij}(1,z_i)C_{ij}(1,z_j)^\top\ne0$.
+The projection limit \eqref{eq:project} is a matrix identity, valid
+also for the nonphysical representative. It follows that the
+contrast between the two loaded determinants is not identically zero
+as a function of $t>0$.
+
+For a tighter bounded-load grid, use position-first order and
+let $Z=\operatorname{diag}(z_i)$,
+$L(t)=\left(\begin{smallmatrix}I&Z\\0&tI\end{smallmatrix}\right)$,
+$R=\left(\begin{smallmatrix}I&0\\Z&I\end{smallmatrix}\right)$.
+Direct multiplication gives
+$L(t) D(t) R=\operatorname{diag}(tI,I)$, where $D(t)$ is the product
+load in this ordering. Hence
+\[
+  t^h\det(V+D(t))
+  =\det\big(L(t)V R+\operatorname{diag}(tI,I)\big) .
+\]
+The entries on the right are affine in $t$, so the difference for
+the two representatives is a polynomial of degree at most $2h$.
+At $t=0$ it is precisely the nonzero projected-cycle contrast
+(the lower block is $[0\ I]$). It cannot vanish at all $2h+1$
+rational grid points $1+j/(2h)$, $j=0,\ldots,2h$.
+Compute the two determinants offline at these grid values, choose
+a largest absolute raw determinant contrast among them, and make just this
+one pure product-probe measurement. Corollary~\ref{c:quantcontrast}
+gives a conservative quantified margin with a strengthened greedy
+direction choice.
+All selected loads have determinant one and trace at most six:
+$1\le t\le2$, $z_i^2\le4$, and
+$t+(z_i^2+1)/t\le t+5/t\le6$ by $(t-1)(5-t)\ge0$.
+Thus the constructive grid does not force squeezing to grow with
+cycle length. These finite choices do not give a uniform
+positive separation when cross blocks vanish. The actual determinant is known from the
+measured probability and identifies the cycle product exactly. The
+selection uses only linearly many determinant evaluations in $h$ and
+no exponential setting search. Repeating for the short-cycle basis
+recovers every needed product by binary linear algebra. Only two
+rounds of adaptive selection are necessary: all singleton and pair
+queries are fixed in the first round, and every cycle setting is chosen
+from these data alone in the second. They can all be computed and
+queried in parallel across independent copies. Singlet and
+pair queries cost the first two terms of the bound; each chosen cycle
+costs just one additional joint probability.
+
+This argument counts named subset experiments, so each measurement is
+on at most $k$ sites. If the full binary table is available on a larger
+set, its marginals can provide smaller-subset probabilities at no
+additional setting; our bound makes no claim of optimality for that
+richer data convention. Exact comparison of real numbers is essential;
+small edge projections or small determinant contrast may make this
+adaptive scheme poorly conditioned. No uniform sample complexity is
+claimed.
+\end{proof}
+
+% Private draft for next review round only; not inserted in frozen Round 1.
+\begin{corollary}[Quantified cycle-setting contrast]\label{c:quantcontrast}
+In the chordless-cycle construction of Theorem~\ref{t:cyclemenus}, write
+$h$ for the cycle length and $c_e=\max_{a,b}|(C_e)_{ab}|$ for the largest
+absolute entry of each representative cross block. The projection
+directions and a grid parameter $t\in\{1+j/(2h):0\le j\le2h\}$
+can be chosen by the same finite offline procedure so that the two
+loaded determinants $F_+,F_-$ satisfy
+\[
+ |F_+-F_-|\ \ge\ 4\,10368^{-h}\prod_e c_e .
+\]
+If both cycle candidates are physical and have per-site mean occupation
+at most $E$, the corresponding joint no-click probabilities satisfy
+\[
+ |q_+-q_-|\ \ge\
+ 2\left(\frac{2}{10368(2E+4)^3}\right)^h\prod_e c_e .
+\]
+These are conservative deterministic contrast bounds for the same
+bounded-squeezing grid, not shot-optimality or minimax guarantees.
+\end{corollary}
+\begin{proof}
+For the direction selection strengthen the greedy procedure as follows.
+For a partially evaluated edge, view its current coefficients in the
+remaining endpoint variable(s) as a finite vector; at the next endpoint
+the substitution gives a vector of affine functions $a+zb$, where
+$a,b$ are coefficient vectors. Let $C=\max(\|a\|_\infty,\|b\|_\infty)$,
+measured \emph{before} that endpoint is assigned. For two distinct
+$z,w\in\{0,1,2\}$, if both resulting vectors have sup norm less than
+$C/6$, their difference divided by $z-w$ gives
+$\|b\|_\infty<C/3$, and then $\|a\|_\infty<5C/6$ from
+$a=(a+zb)-zb$. This contradicts the definition of $C$.
+Thus each incident edge rules out at most one of the three values.
+Choose a value retaining at least one sixth of the current coefficient
+norm on both incident edges. Each edge is evaluated exactly twice,
+so its final scalar projection has absolute value at least $c_e/36$.
+Every edge of the support cycle is nonzero. If an edge were zero,
+the bound with its vanishing factor would only give the trivial
+inequality, and there would be no cycle in the support requiring
+a product test.
+
+Let $R(t)$ be the difference of the shear-scaled determinant
+polynomials from Theorem~\ref{t:cyclemenus}. Its degree is at most
+$m=2h$ and $|R(0)|=4\prod_e |(1,z_i)C_e(1,z_j)^\top|$ by the
+two oriented cycle terms. At the nodes $t_j=1+j/m$, $0\le j\le m$,
+Lagrange interpolation gives
+$R(0)=\sum_{j=0}^{m} R(t_j)\ell_j(0)$, where
+\[
+ |\ell_j(0)|=
+ \prod_{i\ne j}\frac{t_i}{|t_j-t_i|}
+ \le\frac{(2m)^m}{j!(m-j)!}.
+\]
+Indeed each numerator is at most two, and the denominator differences
+are $|j-i|/m$; the factors with $i<j$ and $i>j$ multiply to the two
+factorials. The binomial theorem and the positive exponential series
+then yield
+\[
+ \sum_j|\ell_j(0)|\le\frac{(4m)^m}{m!}
+ \le(4e)^m\le144^h ,
+\]
+using $m^m/m!\le e^m$ and $e<3$.
+Writing $\Delta(t)$ for the raw determinant contrast,
+$R(t)=t^h\Delta(t)$ on the positive real grid. Since every $t_j\le2$,
+choosing a grid point maximizing $|\Delta(t)|$ gives
+$|R(0)|\le 2^h144^h\max_j|\Delta(t_j)|$.
+The direction bound above yields
+$4\prod_e c_e/36^h\le |R(0)|$, and
+$36\cdot144\cdot2=10368$ proves the determinant estimate.
+
+For the probability estimate suppose both candidates are physical.
+In vacuum-$I$ units a per-site mean occupation ceiling $E$ gives
+$\operatorname{tr}(V_{ii})\le4E+2$,
+and the pure loads satisfy $\operatorname{tr}D_i\le6$.
+Therefore each positive definite loaded cycle matrix has trace at
+most $h(4E+8)$ and determinant at most $(2E+4)^{2h}$ by the
+arithmetic--geometric mean of its $2h$ positive eigenvalues.
+For $q(F)=2^h F^{-1/2}$ the exact identity
+\[
+ |q(F_+)-q(F_-)|=
+ \frac{2^h|F_+-F_-|}
+ {\sqrt{F_+}\sqrt{F_-}(\sqrt{F_+}+\sqrt{F_-})}
+\]
+and the preceding determinant upper bound give a factor of at least
+$2^{h-1}(2E+4)^{-3h}$ multiplying the determinant contrast.
+This proves the claimed probability contrast. This second bound
+requires physical candidates; the first is purely a matrix statement
+and does not require the alternate representative to be physical.
+In particular as an edge norm tends to zero neither estimate supplies
+a uniform positive separation, and the bounds are not a statement
+about a statistically noisy pair-reconstruction stage.
+\end{proof}
+
+\begin{corollary}[Exact graph-controlled observation cutoff and ambiguity]
+\label{c:graphcutoff}
+Let $G$ be a known nonempty finite support graph with $N$ vertices,
+let $\beta=e-N+\#\mathrm{components}$, and let $\beta_k$ be as in
+Theorem~\ref{t:cyclemenus}, for $k\ge2$. Among centered Gaussian
+covariances with this exact support compatible with any fixed full
+measurement data on sets of at most $k$ sites, there are at most
+$2^{\beta-\beta_k}$ classes modulo global site parity. This upper bound
+is attained for some data even at any prescribed positive per-site
+mean occupation ceiling $E$.
+
+Consequently the exact universal observation cutoff for full covariance
+identification modulo parity on a known graph with at least one edge
+is the least $k\ge2$ for which $\beta_k=\beta$. If $\beta>0$, it equals
+the smallest possible largest-cycle length of a cycle basis, and also
+the largest-cycle length of every minimum-total-length cycle basis.
+For forests with at least one edge the cutoff is two, and for
+edgeless graphs it is one.
+\end{corollary}
+\begin{proof}
+The single and pair data determine the local covariance blocks and every
+cross block up to sign. Each choice of edge representatives therefore
+identifies all remaining possibilities with binary edge signings,
+subject to physicality. Vertex signings act by coboundary. Spanning
+forest propagation gives a bijection between global sign-gauge classes
+and binary characters on the cycle space $Z_1(G;\mathbb F_2)$: the
+product around a cycle is the value of that character in sign notation.
+More explicitly, any functional on the cycle space extends linearly
+to the whole edge vector space, then gives its corresponding sign on
+each edge. A functional zero on all cycles is a vertex coboundary
+by spanning forest propagation. Thus no class is counted twice.
+By Theorem~\ref{t:four}, and by the short-cycle argument in the proof
+of Theorem~\ref{t:cyclemenus}, the full data on sets of size at most
+$k$ specify exactly the restriction of that character to the
+$\beta_k$-dimensional short-cycle subspace. Every fiber of restriction
+has cardinality $2^{\beta-\beta_k}$. Physicality can only reduce this
+cardinality.
+
+For sharpness, suppose the graph has an edge and write $d_{\max}\ge1$
+for its maximum degree. Let $A_s$ be its signed real symmetric scalar
+adjacency matrix, with entries $s_{ij}=\pm1$ on every edge and zero
+elsewhere. In site-interleaved coordinates put
+\[
+  V_s=(1+2E)I_{2N}+\frac{E}{d_{\max}}\,A_s\otimes I_2 .
+\]
+Every signed adjacency has operator norm at most $d_{\max}$ by the
+absolute row-sum bound. With the vacuum-$I$ convention
+$\|\mathrm i\Omega\|=1$, so
+\[
+    V_s+\mathrm i\Omega\succeq E I_{2N}>0 .
+\]
+This gives strictly physical positive centered Gaussian covariances
+for every signing simultaneously; the covariance convention implies
+each site's mean occupation is exactly $E$ because its local block
+is $(1+2E)I_2$. All cross blocks on the graph are nonzero and their
+sign-independent representatives are the same. Choose any fixed
+restriction character on the short-cycle subspace. The entire fiber
+of its extensions is realized in this family. It has the stated
+size, all its members have exactly equal measurement data on every
+set of at most $k$ sites, and its distinct classes are not globally
+parity equivalent. The proof does not claim distinct entropies for
+this particular thermal-like family.
+
+When the cycle space is nonzero, the smallest largest-cycle length
+of a basis is exactly the smallest length threshold at which all
+cycles through that length span the cycle space. A minimum-total-length
+basis must span every short-cycle subspace using only its cycles of
+that length or less: otherwise a missing short cycle, expressed in
+the basis, contains a longer basis cycle with nonzero coefficient,
+and replacing that longer cycle by the short one gives a basis of
+strictly smaller total length. This proves the asserted relation
+of the bottleneck and minimum-total-length formulations. A forest
+has no cycle ambiguity, hence singles and pairs suffice. Singles
+alone cannot recover even the magnitude of an edge in a nonempty
+known support graph: use the same strictly physical construction,
+with sufficiently small changes of its common positive edge scale,
+leaving singleton blocks unchanged. On an edgeless support all
+cross blocks are known zero and singleton data suffice.
+\end{proof}
+
+\paragraph{Setting counts.} For a complete graph on ten sites the
+mixed-load design uses $421$ single-probability settings, each on all ten
+sites. The pure strategy uses at most $471$ settings, each on at most
+three sites; the corresponding literal three-probe enumeration through
+size three uses $3\cdot10+9\binom{10}{2}+27\binom{10}{3}=3675$ settings.
+The literal all-subset enumeration uses $4^{10}-1=1048575$ settings,
+whereas complete graph triangle products already suffice in the
+adaptive design. This compares setting counts only, not shot counts,
+runtime in a bit model, or reconstruction accuracy.
+
+
+\paragraph{A different measurement convention: full binary tables.}
+If all sites are measured on every copy and their individual binary
+outcomes are retained, a covering array of global assignments supplies
+many small-set no-click marginals from one setting. This is outside
+the original restriction of observing at most $k$ named sites.
+For $2\le k\le N$, an array of
+$M=\lceil 3^k(1+\log(3^k\binom Nk))\rceil$ rows over three symbols
+suffices for all subsets through size $k$. To see this choose each
+entry independently uniformly from the three settings. The probability
+of missing a prescribed word on a given $k$-set is
+$(1-3^{-k})^M\le e^{-M/3^k}$. A union bound over
+$3^k\binom Nk$ words is strictly less than one for the stated $M$.
+Every smaller word extends to one on a $k$-set. This is the standard
+covering-array argument \cite{coverarrays}; its application here is
+that summing binary cells outside a named set exactly recovers the
+corresponding marginal vacuum probability, because local channels and
+measurements on other sites are trace preserving when their outcomes
+are discarded. It gives $O(\log N)$ full-table settings for fixed
+$k$; for a complete support graph, $k=3$ suffices for full covariance
+identification by the cycle criterion.
+
+For pairs alone an especially simple explicit array uses
+$9\lceil\log_3N\rceil$ rows if $N\ge2$: assign each site a distinct
+ternary string of length $\lceil\log_3N\rceil$; for each position and
+each affine map $x\mapsto ax+b$ over $\mathbb F_3$ take one global row.
+Any two strings differ at some position, and the affine map sends
+their two distinct symbols to any prescribed ordered pair of output
+symbols. It therefore covers all pair and singleton assignments in
+that many rows. For $N=1$ use the original three settings.
+Pair information alone does not generally determine full parity
+classes. These counts neither contradict the scalar-probability lower
+bound nor compare shot complexity: a full binary outcome on all sites
+contains many marginal observables, and the cutoff model used in the
+rest of the paper permits fewer sites per copy.
 
 \section{A lower bound for any number of shots}
 Define $S_2=-\log\tr\rho^2$ and $\vn=-\tr\rho\log\rho$. On a list of squared modes $y_i\ge1$ sum, respectively,
@@ -357,7 +868,7 @@ Suppose $q$ sites can be removed from $A$ so that the remaining mode lists agree
 For $t\ge0$ the number of squared modes at most $t$ equals the number of nonpositive eigenvalues of $\Gamma_A+\mathrm i\sqrt t\,\Omega_A$. Indeed Williamson congruence gives blocks with eigenvalues $\sqrt{y_i}\pm\sqrt t$. The inertia is unchanged by congruence. Deleting $q$ sites deletes $2q$ rows and columns. Ordinary Hermitian interlacing places the original count between the retained count and that count plus $2q$ \cite{interlace}. Both lists have the same retained count. Thus $D\le2q$. Apply Theorem~\ref{t:cdf}.
 \end{proof}
 
-\filbreak\begin{theorem}[Polynomial system sizes]\label{t:poly}
+\begin{theorem}[Polynomial system sizes]\label{t:poly}
 Fix $p>1$ and $L>1$. For $N$ even and $N\le k^p$, take pure centered Gaussian pairs satisfying the all-cut ceiling $L$. Write $W_{k,p}(L)$ for the supremum of $|\Delta\vn(A)|/N$ over these sizes and all balanced cuts. Impose one of the following conditions on the pairs, using the same condition throughout each supremum.
 \begin{enumerate}\setlength{\itemsep}{1pt}
 \item The three-probe data agree through $k$.
@@ -442,13 +953,13 @@ With an occupation bound alone, can equality of marginal spectra through $k=\lfl
 for sufficiently large $k$. Proposition~\ref{p:cube} rules out closing this gap by changing the edge matrices on the stated folded-cube support.
 
 \section{Verification and scope}
-The supplement contains 63 Lean modules, including 41 carried forward from the preceding project. Lean 4.34.1 checked each module against pinned Mathlib. LeanChecker replayed the project declarations against their imports. The reported main results depend on propositional extensionality, classical choice and the quotient axiom. These checks concern precise mathematical statements at the covariance, finite-list and probability-law levels.
+The supplement contains 72 Lean modules: 41 carried forward from the preceding project, 22 original core modules, and nine additive modules for Section 2.1. Lean 4.34.1 checked each module against pinned Mathlib. LeanChecker replayed the project declarations against their imports. The reported main results depend on propositional extensionality, classical choice and the quotient axiom. These checks concern precise mathematical statements at the covariance, finite-list and probability-law levels.
 
 \begin{center}\small
 \begin{tabular}{@{}p{.36\linewidth}p{.61\linewidth}@{}}
-\toprule
+\hline
 Lean declaration & Scope\\
-\midrule
+\hline
 \raggedright\texttt{three\_characterization} & Equivalence of the three vacuum formulas and common signs on all tested sets, for positive definite real covariances. Includes Schur elimination, induction to four probes, interpolation, the simultaneous limit, scalar minors and the polynomial argument.\\[3pt]
 \texttt{photon\_cutoff} and \newline\texttt{Witness.local\_data} & Fixed-energy shear witnesses for every $k$, both extensive entropy differences and equality of mixed count coefficients after separate centered channels.\\[3pt]
 \texttt{operational\_cutoff} and \newline\texttt{Witness.robust} & Adaptive discrete laws realizing the generating formula, equality of ideal memory laws and two-point bounds under perturbations. The base radius is $3N/40$.\\[3pt]
@@ -457,13 +968,64 @@ Lean declaration & Scope\\
 \texttt{interlace\_gap} and \newline\texttt{four\_rate} & Bound \eqref{eq:boundary} given counting interlacing. The four-probe version combines this with signs and patching using ambient size, conditional on matched lists, the ceiling and invariance.\\[3pt]
 \texttt{three\_rate} & The explicit three-probe upper estimate for $\log N\le p\log k$, under the same inputs as \texttt{four\_rate}.\\[3pt]
 \texttt{folded\_witness} & The earlier scalar lower construction, including its local mode equalities and the ceiling on all cuts.\\
-\bottomrule
+\hline
 \end{tabular}
 \end{center}
 The Gaussian operator formulas, physical realization of the count laws, entropy inequalities, symplectic interlacing and general moment reduction are external inputs or paper proofs. The two-setting counterexample, the connected extension for arbitrary $E$, Propositions~\ref{p:bip} and~\ref{p:generic}, the crossing-matrix and ring arguments in Theorem~\ref{t:poly}, the block-cube separator and the final rank example are on paper. The formal protocols use discrete probability mass functions. The paper coupling argument also applies with measurable randomization on standard Borel spaces. The Python checks illustrate small instances and do not replace the proofs.
 
+\paragraph{Additive verification scope.}
+The revision has 72 Lean source modules: the original 63, and
+nine additive modules. The additional checked declarations, in namespace
+\texttt{SpectralGap.Optics.FullLoad}, are as follows.
+\begin{itemize}
+\item \texttt{full\_load\_restriction}: actual real block determinant
+deletion by adding a complementary scalar load and taking a limit;
+\texttt{all\_load\_parity} and \texttt{fullPoly\_parity}: the actual
+site-indexed covariance and multivariate determinant polynomial
+equality imply parity for positive definite covariances, using the
+original checked three-probe characterization.
+\item \texttt{determinant\_pick} and \texttt{actual\_scaled\_pure\_pick}:
+the original quadratic-entry determinant degree bound and finite
+positive-integer selection, retained in the supplement.
+\item \texttt{bounded\_pure\_pick}: the improved actual shear-scaled
+affine determinant polynomial and $2h+1$-point bounded grid selection,
+assuming a nonzero projected matrix determinant contrast.
+\texttt{probe\_trace\_le\_six} proves the scalar trace bound.
+\item \texttt{binary\_character\_fiber\_card}: exact cardinality
+$2^{\dim M-\dim W}$ for the space of binary character extensions from
+a subspace $W$ to a finite-dimensional binary space $M$.
+\item \texttt{two\_edges\_choose}: the exact common three-point
+choice preserving at least a sixth of each affine coefficient norm
+(with a maximizing coefficient supplied for each). The declarations
+\texttt{lagrange\_abs\_bound} and \texttt{extrapolation\_constant}
+give the exact interpolation absolute-weight bound and the numerical
+factorial bound $ (8h)^{2h}/(2h)!\le144^h$.
+\item \texttt{vacuum\_contrast}: the exact real inverse-square-root
+probability contrast given positive determinants and a common
+square-root ceiling.
+\end{itemize}
+These modules strictly compile and replay with LeanChecker. The
+semialgebraic secant incidence and invariance-of-domain arguments,
+closed-form singleton and pair reconstruction, cycle-space identification,
+cycle basis selection and greedy-cycle assembly, projected-cycle nonzero
+contrast, explicit factorial product of the Lagrange node weights, loaded
+trace-to-determinant bound, full-table covering arrays, and Gaussian
+physical load and covariance realization
+are written proofs or standard external inputs, not claims of full
+Lean verification. The generic algebraic compression method,
+signed-cycle recovery principle and covering arrays are established
+prior mathematics. The new contribution is their implementation
+with the restricted physically realizable local photon-counting data.
+Exact-rational scripts check 128 cycles of lengths 3--10, with
+280 rank-one blocks included, including coefficient retention, exact
+Lagrange extrapolation, bounded load trace and the quantitative
+determinant contrast; 92 maximize raw contrast at a parameter greater
+than one. A further 100 rational closed-form pair inversions include
+zero, singular and full-rank cross blocks.
+These are illustrations, not proofs of the general claims.
+
 \paragraph{Status.}
-Preprint. This work has not been peer reviewed. Priority has not been established. OpenAI Codex assisted with the mathematics, formalization, checks and writing.
+Unrefereed preprint. Ali Reza Motavalli contributed to problem selection, critical interrogation of intermediate arguments and direction of solution strategies. OpenAI Codex assisted with mathematical development, formalization, computation and drafting; Google Gemini assisted with mathematical critique and refinement. Priority is not asserted.
 
 \begin{thebibliography}{10}\small
 \bibitem{review} C. Weedbrook et al., Gaussian quantum information, \arxiv{1110.3234}.
@@ -481,7 +1043,7 @@ Preprint. This work has not been peer reviewed. Priority has not been establishe
 \bibitem{he} Z.-S. He et al., Experimental detection of entanglement in multimode Gaussian states from high-order intensity correlation moments, \arxiv{2604.27567}.
 \bibitem{heinzel} P. Heinzel and R. Sondenheimer, Exploiting higher-order correlation functions for photon-statistics-based characterization and reconstruction of arbitrary Gaussian states, \arxiv{2510.09083}.
 \bibitem{ba} L. Banchi and U. L. Andersen, Learning Gaussian boson sampling experiments from their samples, \arxiv{2612.27128}.
-\bibitem{previous} A. R. Motavalli, \href{https://doi.org/10.5281/zenodo.25519514}{Bounded energy does not make local spectra sufficient}, Zenodo preprint, version 1.0.0 (2026).
+\bibitem{previous} A. R. Motavalli, \href{https://github.com/alirezmota-zo/bounded-energy-gaussian-entanglement}{Bounded energy does not make local spectra sufficient}, preprint (2026).
 \bibitem{hiding} K. K. Sabapathy and A. Winter, Bosonic data hiding, \arxiv{2102.01622}.
 \bibitem{wang} Y. Wang and G. Smith, Gaussian quantum data hiding, \arxiv{2502.00670}.
 \bibitem{engel} G. M. Engel and H. Schneider, \href{https://people.math.wisc.edu/hans/paper_archive/scanned_papers/hs062.pdf}{Matrices diagonally similar to a symmetric matrix}, Linear Algebra Appl. 29 (1980), 131--138.
@@ -493,8 +1055,19 @@ Preprint. This work has not been peer reviewed. Priority has not been establishe
 \bibitem{balls} S. Har-Peled and S. Rahul, Two (known) results about graphs with no short odd cycles, \arxiv{1810.01832}.
 \bibitem{renyi} G. Adesso, D. Girolami and A. Serafini, Measuring Gaussian quantum information and correlations using the R\'enyi entropy of order 2, \arxiv{1203.5116}.
 \bibitem{approx} D. Dryanov and P. Petrov, \href{https://doi.org/10.1155/2012/435945}{Canonical sets of best $L^1$-approximation}, 2012, Article ID 435945.
-\bibitem{ring} A. R. Motavalli, \href{https://doi.org/10.5281/zenodo.25517028}{How much Gaussian entanglement can local spectra miss?}, Zenodo preprint (2026).
+\bibitem{ring} A. R. Motavalli, \href{https://github.com/alirezmota-zo/hidden-gaussian-entanglement}{How much Gaussian entanglement can local spectra miss?}, preprint (2026).
 \bibitem{jin} Y. Jin, C. Musco, A. Sidford and A. V. Singh, \href{https://proceedings.mlr.press/v195/jin23a.html}{Moments, random walks, and limits for spectrum approximation}, PMLR 195 (2023), 5373--5394.
 \bibitem{interlace} R. Bhatia and T. Jain, On symplectic eigenvalues of positive definite matrices, \arxiv{1803.04647}.
+
+\bibitem{algebraicCS} P. Breiding, F. Gesmundo, M. Micha{\l}ek and N. Vannieuwenhoven,
+Algebraic compressed sensing, Appl. Comput. Harmon. Anal. 65 (2023), 374--406,
+\href{https://doi.org/10.1016/j.acha.2023.03.006}{doi:10.1016/j.acha.2023.03.006}.
+\bibitem{horton} J. D. Horton, A polynomial-time algorithm to find the shortest cycle basis of a graph,
+SIAM J. Comput. 16 (1987), 358--366, \href{https://doi.org/10.1137/0216026}{doi:10.1137/0216026}.
+\bibitem{coverarrays} A. P. Godbole, D. E. Skipper and R. A. Sunley,
+$t$-covering arrays: upper bounds and Poisson approximations,
+Combin. Probab. Comput. 5 (1996), 105--117,
+\href{https://doi.org/10.1017/S0963548300001905}{doi:10.1017/S0963548300001905}.
+\bibitem{BCR} J. Bochnak, M. Coste and M.-F. Roy, Real Algebraic Geometry, Springer, 1998, Chapter 2.
 \end{thebibliography}
 \end{document}
