@@ -1,5 +1,7 @@
 # What local photon counts reveal about Gaussian entanglement
 
+**Revision of 26 December 2026.** The byline, dedication and contribution statement have been standardized. The statements, assumptions and proof arguments are unchanged.
+
 Ali Reza Motavalli · Independent research preprint · revised December 2026
 
 [Current paper (PDF)](photons.pdf) · [LaTeX](photons.tex) · [Complete reproducibility archive](local_photon_counting_complete.zip) · [Checksums](SHA256SUMS)
@@ -102,8 +104,14 @@ Mathlib (66-module closure (63 original + 3 additive), 4 fresh additions, 2 inde
 Mathlib proofs); instructions for replay-source.py are in that file.
 No compiled .olean objects or third-party dependency caches are distributed.
 
-The preprint is unrefereed; priority is not asserted. Ali Reza Motavalli
+The preprint is unrefereed. Ali Reza Motavalli
 contributed to problem selection, critical interrogation of intermediate
 arguments and direction of solution strategies. OpenAI Codex assisted with
 mathematical development, formalization, computation and drafting; Gemini
 assisted with mathematical critique and refinement.
+
+## Revision record
+
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+OpenAI Codex assisted with the citation review, editing and typesetting of this revision. The [revision record](REVISION-2026-12-26.md) distinguishes these edits from the earlier proof checks. The original contribution disclosures remain in the manuscripts.
