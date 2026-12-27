@@ -26,8 +26,9 @@ pdfauthor={Ali Reza Motavalli},pdfkeywords={Gaussian states, photon counting, ma
 \widowpenalty=10000
 \raggedbottom
 \title{\vspace{-2.2em}What local photon counts reveal\\about Gaussian entanglement}
-\author{Ali Reza Motavalli\\[3pt]{\small Independent researcher}}
-\date{\small\textit{For Zohre}\\[4pt]{\footnotesize Revised 26 December 2026}}
+\author{Ali Reza Motavalli\thanks{Independent researcher. Email: \href{mailto:armotresearch@gmail.com}{\texttt{armotresearch@gmail.com}}.}\\[14pt]\small\itshape For Zohre\\[6pt]}
+\date{Revised 27 December 2026}
+\ifdefined\XeTeXversion\DeclareFontShape{TU}{lmtt}{m}{n}{<->"[lmmono10-regular]:"}{}\fi
 \begin{document}
 \maketitle
 
@@ -39,6 +40,9 @@ What can photon counting reveal if only $k$ oscillators are observed on each fre
 
 At every positive occupation bound there are connected pure states for which these inconsistencies hide an extensive entropy difference, even as $k$ tends to infinity. We prove lower bounds on estimation error under adaptive sampling and noise. Conversely, a constant gap per site forces the system size to grow at least exponentially in $k$. This rules out polynomial cutoffs for this measurement model and for all cuts of bipartite shears with matching small spectra. Under a collective spectral ceiling we bound the entropy gap by the discrepancy of the mode counting functions times $O(k^{-2})$. For these classes this gives exponent $3$ up to logarithms when the system size is polynomial in $k$. On a family of signed folded cubes we obtain a sharp $k^{-5/2}$ rate. The unrestricted marginal-spectrum problem remains open.
 \end{abstract}
+
+\begingroup\small \noindent\textbf{Use of AI:} The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. OpenAI Codex assisted with the mathematical development, formalization, computations, drafting, reference checks and typesetting. Google Gemini contributed mathematical critique and refinement of the original work.\par\medskip\endgroup
+
 \noindent\textbf{Keywords}\quad Gaussian states, photon counting, principal minors, entropy.\\
 \textbf{MSC 2020}\quad 81P40, 81P45, 62B10, 15A15, 41A10.
 
@@ -187,6 +191,17 @@ joint all-zero probability on the named sites (one real number, not the
 whole binary outcome table). We give two complementary polynomial-size
 designs. These are exact-identification results; they do not imply uniform
 finite-shot stability at any particular sharp statistical exponent. The second design uses only pure squeezed-vacuum tests.
+
+For the mixed-load design, Sontag's identification theorem
+\cite[Theorem~2]{sontag} gives the generic count of $2p+1$ evaluations
+for an analytic response with $p$ real parameters. Here the response is
+the determinant $F_V$ below. The finite witness theorem of Amir et al.\
+\cite[Theorem~A.2]{amir} applies also to the compact set of normalized
+coefficient differences and their limits. Its dimension is at most $2p$,
+and each direction represents a nonzero polynomial on the open load
+domain. We give the dimension argument explicitly to obtain a uniform
+coefficient bound for each admissible tuple in the open dense set.
+The parity identification and the optical realization use the Gaussian model.
 
 \begin{theorem}[Polynomial nonadaptive mixed-load design]\label{t:polymixed}
 Put $p=N(2N+1)$. There exist $2p+1$ fixed settings on all $N$ sites,
@@ -1024,12 +1039,9 @@ than one. A further 100 rational closed-form pair inversions include
 zero, singular and full-rank cross blocks.
 These are illustrations, not proofs of the general claims.
 
-\paragraph{Status.}
-Unrefereed preprint. The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+\noindent\emph{Unrefereed preprint.}
 
-\noindent\emph{AI assistance.} OpenAI Codex assisted with the citation review, editing and typesetting of this revision. OpenAI Codex assisted with mathematical development, formalization, computation and drafting. Google Gemini assisted with mathematical critique and refinement.
-
-\begin{thebibliography}{10}\small
+\begin{thebibliography}{10}\small\setlength{\itemsep}{2pt}
 \bibitem{review} C. Weedbrook et al., Gaussian quantum information, \arxiv{1110.3234}.
 \bibitem{fidelity} L. Banchi, S. L. Braunstein and S. Pirandola, Quantum fidelity for arbitrary Gaussian states, \arxiv{1507.01941}.
 \bibitem{marginal} J. Eisert, T. Tyc, T. Rudolph and B. C. Sanders, Gaussian quantum marginal problem, \arxiv{quant-ph/0703225}.
@@ -1071,5 +1083,7 @@ $t$-covering arrays: upper bounds and Poisson approximations,
 Combin. Probab. Comput. 5 (1996), 105--117,
 \href{https://doi.org/10.1017/S0963548300001905}{doi:10.1017/S0963548300001905}.
 \bibitem{BCR} J. Bochnak, M. Coste and M.-F. Roy, Real Algebraic Geometry, Springer, 1998, Chapter 2.
+\bibitem{sontag} E. D. Sontag, \href{https://arxiv.org/pdf/math/0111135#page=8}{For differential equations with $r$ parameters, $2r+1$ experiments are enough for identification}, \emph{J. Nonlinear Sci.} \textbf{12} (2002), 553--583, Theorem~2.
+\bibitem{amir} T. Amir, S. J. Gortler, I. Avni, R. Ravina and N. Dym, \href{https://arxiv.org/pdf/2306.06529v2#page=14}{Neural injective functions for multisets, measures and graphs via a finite witness theorem}, \emph{Adv. Neural Inf. Process. Syst.} \textbf{36} (2023), Theorem~A.2.
 \end{thebibliography}
 \end{document}
